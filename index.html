@@ -1,0 +1,2729 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arabian Voices | أصوات عربية — Luxury Arab Music Discovery & Archive</title>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif), Plus Jakarta Sans (Modern UI), Amiri (Arabic Calligraphy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            charcoal: '#111118',
+            charcoalLight: '#181822',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F3D98B',
+              dark: '#9E7E1E',
+            },
+            royal: {
+              DEFAULT: '#7C3AED',
+              light: '#A855F7',
+              dark: '#4C1D95',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 30px -5px rgba(212, 175, 55, 0.25)',
+            'purple-glow': '0 0 40px -8px rgba(124, 58, 237, 0.35)',
+            'card-elevate': '0 20px 45px -15px rgba(0, 0, 0, 0.85)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Base & Luxury Dark Scrollbar */
+    body {
+      background-color: #07070A;
+      color: #F4F4F6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07070A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #252533;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Hide scrollbar for Netflix horizontal rows while allowing touch/wheel scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Gold Shimmer Text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F3D98B 0%, #D4AF37 50%, #AA821C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Subtle Geometric Mashrabiya Background Pattern */
+    .arabesque-bg {
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M40 0 L52 28 L80 40 L52 52 L40 80 L28 52 L0 40 L28 28 Z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M0 0 L80 80 M80 0 L0 80' stroke-opacity='0.03'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Card Hover Glow & Smooth Lift */
+    .luxury-card {
+      background: linear-gradient(165deg, rgba(24, 24, 34, 0.85) 0%, rgba(13, 13, 19, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.9), 0 0 28px -6px rgba(212, 175, 55, 0.22);
+    }
+
+    /* Netflix Rank Stroke Outline */
+    .rank-number {
+      font-family: 'Playfair Display', serif;
+      -webkit-text-stroke: 1.5px rgba(212, 175, 55, 0.75);
+      color: rgba(7, 7, 10, 0.85);
+      text-shadow: 0 8px 25px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Audio Visualizer Bars Animation */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.7s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.45s; animation-duration: 1.05s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; animation-duration: 0.8s; }
+    .paused-eq .eq-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.25);
+    }
+
+    /* Range Input Styling for Spotify Player */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.14);
+      height: 4px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #F3D98B;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].gold-slider:hover::-webkit-slider-thumb {
+      transform: scale(1.25);
+    }
+
+    /* Modal Fade In */
+    @keyframes modalReveal {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: modalReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-gold-light pb-28">
+
+  <!-- Ambient Royal Purple & Champagne Gold Radial Glows -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-royal/15 blur-[140px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[480px] h-[480px] rounded-full bg-gold/10 blur-[150px]"></div>
+    <div class="absolute bottom-20 left-1/3 w-[550px] h-[400px] rounded-full bg-royal-dark/15 blur-[160px]"></div>
+  </div>
+
+  <!-- Toast Notification Banner (Non-blocking replacement for alert) -->
+  <div id="toast-container" class="fixed top-20 right-4 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== STICKY GLASSMORPHIC TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3 gap-3">
+        
+        <!-- Brand Logo -->
+        <button onclick="switchTab('home')" class="flex items-center gap-3 text-left group focus:outline-none shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-light via-gold to-gold-dark p-[1px] shadow-gold-glow">
+            <div class="w-full h-full rounded-xl bg-obsidian flex items-center justify-center relative overflow-hidden">
+              <!-- Arabesque Star Motif SVG -->
+              <svg class="w-6 h-6 text-gold group-hover:rotate-45 transition-transform duration-700" viewBox="0 0 32 32" fill="none">
+                <path d="M16 2L20 12L30 16L20 20L16 30L12 20L2 16L12 12L16 2Z" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="16" cy="16" r="4" stroke="#A855F7" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif font-bold tracking-wider text-base sm:text-lg text-white group-hover:text-gold-light transition-colors">ARABIAN VOICES</span>
+            </div>
+            <p class="font-arabic text-xs text-gold/90 leading-none tracking-wide">أصوات عربية • Heritage & Modern Sound</p>
+          </div>
+        </button>
+
+        <!-- Desktop View Switcher Tabs -->
+        <nav class="hidden lg:flex items-center bg-charcoal/90 border border-white/[0.07] rounded-full p-1">
+          <button data-tab="home" onclick="switchTab('home')" class="nav-tab-btn px-4 py-1.5 rounded-full text-sm font-medium transition-all bg-gold text-obsidian shadow-sm">
+            Home
+          </button>
+          <button data-tab="directory" onclick="switchTab('directory')" class="nav-tab-btn px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white transition-all">
+            Artists Directory
+          </button>
+          <button data-tab="genres" onclick="switchTab('genres')" class="nav-tab-btn px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white transition-all">
+            Genres & Eras
+          </button>
+          <button data-tab="editorial" onclick="switchTab('editorial')" class="nav-tab-btn px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white transition-all">
+            Editorial
+          </button>
+        </nav>
+
+        <!-- Live Instant Search & Saved Voices Button -->
+        <div class="flex items-center gap-2.5 sm:gap-3 flex-1 lg:flex-initial justify-end max-w-md">
+          <div class="relative flex-1 sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+            <input
+              id="global-search-input"
+              type="text"
+              placeholder="Search artists, songs, maqam..."
+              class="w-full bg-charcoal/90 border border-white/10 focus:border-gold/60 rounded-full pl-9 pr-8 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-gold/20 transition-all"
+            />
+            <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-xs">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Instant Live Search Dropdown Results -->
+            <div id="live-search-dropdown" class="hidden absolute left-0 right-0 mt-2 bg-charcoal border border-gold/25 rounded-2xl shadow-2xl overflow-hidden z-50 max-h-96 overflow-y-auto">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Saved Voices Drawer Trigger -->
+          <button onclick="toggleSavedDrawer(true)" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-charcoal border border-white/10 hover:border-gold/50 text-zinc-200 hover:text-gold-light transition-all shrink-0" title="Saved Voices">
+            <i class="fa-solid fa-heart text-gold text-sm"></i>
+            <span class="hidden sm:inline text-xs font-semibold">Saved</span>
+            <span id="saved-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold rounded-full bg-royal text-white">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Secondary Navigation Pills -->
+      <div class="flex lg:hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-0.5">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-gold text-obsidian">
+          Home
+        </button>
+        <button data-tab="directory" onclick="switchTab('directory')" class="nav-tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-charcoal text-zinc-300 border border-white/5">
+          Artists Directory
+        </button>
+        <button data-tab="genres" onclick="switchTab('genres')" class="nav-tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-charcoal text-zinc-300 border border-white/5">
+          Genres & Eras
+        </button>
+        <button data-tab="editorial" onclick="switchTab('editorial')" class="nav-tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-charcoal text-zinc-300 border border-white/5">
+          Editorial
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="relative z-10">
+
+    <!-- ==================== TAB 1: HOMEPAGE ==================== -->
+    <div id="view-home" class="tab-view space-y-16 sm:space-y-24">
+
+      <!-- 1. CINEMATIC HERO SECTION -->
+      <section class="relative overflow-hidden border-b border-white/[0.06] arabesque-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-14 sm:pb-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            
+            <!-- Left Editorial Column -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-charcoal/90 border border-gold/30 shadow-gold-glow">
+                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                <span class="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-gold-light">Curated Sonic Archive • 2026 Edition</span>
+              </div>
+
+              <!-- Required Main Headline -->
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-white">
+                Discover the Voices That <span class="text-gold-gradient italic">Shaped Arab Music.</span>
+              </h1>
+
+              <!-- Editorial Introduction Paragraph -->
+              <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
+                From the orchestral majesty of Cairo's Golden Age and the mountain-echoed poetry of Beirut to the electric synth-mawaweel of Riyadh, Amman, and Baghdad—immerse yourself in the timeless heritage and bold modern evolution of the Arab world's greatest voices.
+              </p>
+
+              <!-- Active Hero Artist Spotlight Box -->
+              <div id="hero-spotlight-card" class="p-4 sm:p-5 rounded-2xl bg-charcoal/85 backdrop-blur-md border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="flex items-center gap-2.5">
+                    <span id="hero-artist-badge" class="text-[11px] uppercase tracking-widest font-bold text-royal-light">Star of the East</span>
+                    <span class="text-zinc-600">•</span>
+                    <span id="hero-artist-country" class="text-xs text-zinc-400">Egypt</span>
+                  </div>
+                  <div class="flex items-baseline gap-3 mt-1">
+                    <h2 id="hero-artist-name" class="font-serif text-2xl font-bold text-white">Umm Kulthum</h2>
+                    <span id="hero-artist-arabic" class="font-arabic text-xl text-gold">أم كلثوم</span>
+                  </div>
+                  <p id="hero-artist-quote" class="text-xs sm:text-sm text-zinc-400 italic mt-1 line-clamp-1">"The voice that united an entire civilization every first Thursday of the month."</p>
+                </div>
+
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+                  <button onclick="playHeroSignatureTrack()" class="flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-dark text-obsidian font-bold text-xs sm:text-sm shadow-gold-glow hover:brightness-110 active:scale-95 transition-all">
+                    <i class="fa-solid fa-play"></i>
+                    <span>Play Signature Track</span>
+                  </button>
+                  <button onclick="openHeroArtistStory()" class="flex items-center gap-2 px-4 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-xs sm:text-sm transition-all">
+                    <i class="fa-solid fa-book-open text-gold"></i>
+                    <span>Read Artist Story</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive Hero Spotlight Switcher Pills -->
+              <div class="pt-1">
+                <p class="text-[11px] uppercase tracking-widest text-zinc-500 mb-2.5 font-semibold">Switch Hero Spotlight</p>
+                <div id="hero-switcher-pills" class="flex flex-wrap items-center gap-2">
+                  <!-- Populated via JS (Umm Kulthum, Amr Diab, Fairuz, Elyanna) -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Cinematic Portrait Frame -->
+            <div class="lg:col-span-5 relative">
+              <div class="relative mx-auto max-w-md lg:max-w-none">
+                <!-- Decorative Rotating Arabesque Ring -->
+                <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-gold/30 via-royal/25 to-gold-light/30 blur-xl opacity-75"></div>
+                
+                <div class="relative rounded-[1.75rem] overflow-hidden border border-gold/30 bg-charcoal shadow-2xl aspect-[4/5]">
+                  <img
+                    id="hero-artist-image"
+                    src=""
+                    alt="Featured Arab Artist"
+                    class="w-full h-full object-cover object-center transition-all duration-700 scale-100 hover:scale-105"
+                  />
+                  <!-- Dark Gradient Overlay -->
+                  <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
+
+                  <!-- Top Floating Tag -->
+                  <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-obsidian/75 backdrop-blur-md border border-gold/30 text-[11px] font-semibold text-gold-light">
+                      <i class="fa-solid fa-crown mr-1.5 text-gold"></i>Iconic Spotlight
+                    </span>
+                    <span id="hero-artist-listeners" class="px-3 py-1 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/10 text-[11px] text-zinc-300">
+                      14.8M Monthly Listeners
+                    </span>
+                  </div>
+
+                  <!-- Bottom Signature Track Pill -->
+                  <div class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-obsidian/85 backdrop-blur-xl border border-white/10 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <p class="text-[10px] uppercase tracking-widest text-gold font-bold">Signature Masterpiece</p>
+                      <p id="hero-signature-song" class="text-sm sm:text-base font-semibold text-white truncate">Enta Omri (أنت عمري)</p>
+                      <p id="hero-signature-maqam" class="text-xs text-zinc-400">Maqam Kurd • 1964</p>
+                    </div>
+                    <button onclick="playHeroSignatureTrack()" class="w-11 h-11 rounded-full bg-gold text-obsidian flex items-center justify-center hover:scale-105 transition-transform shrink-0 shadow-gold-glow" aria-label="Play track">
+                      <i class="fa-solid fa-play ml-0.5"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. FEATURED ARTISTS (Editorial Magazine Spotlight) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Editorial Cover Stories</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Featured Legends & Icons</h2>
+          </div>
+          <button onclick="switchTab('directory')" class="text-sm font-semibold text-gold-light hover:text-white flex items-center gap-2 transition-colors self-start sm:self-auto">
+            <span>View Full Directory</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <div id="featured-artists-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- 3. TRENDING ARAB SINGERS (2026 Hot Chart - Netflix Scrollable Row) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-6 gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-royal/25 border border-royal-light/40 text-[11px] font-bold text-royal-light uppercase tracking-wider">2026 Hot Chart</span>
+              <span class="text-xs text-zinc-400">Updated Live across MENA</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1.5">Trending Arab Singers</h2>
+          </div>
+          <div class="hidden sm:flex items-center gap-2">
+            <button onclick="scrollTrendingRow(-1)" class="w-10 h-10 rounded-full bg-charcoal border border-white/10 hover:border-gold/50 text-zinc-300 hover:text-gold flex items-center justify-center transition-all" aria-label="Scroll left">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button onclick="scrollTrendingRow(1)" class="w-10 h-10 rounded-full bg-charcoal border border-white/10 hover:border-gold/50 text-zinc-300 hover:text-gold flex items-center justify-center transition-all" aria-label="Scroll right">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="trending-row-container" class="flex gap-5 overflow-x-auto no-scrollbar pb-4 pt-2 snap-x snap-mandatory">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- 4. MOST POPULAR ARTISTS (All-Time Icons & Pop Royalty) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">All-Time Royalty</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Most Popular Artists</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-400">Tap any portrait to explore discography or follow</p>
+        </div>
+
+        <div id="popular-artists-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 sm:gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- 5. RECENTLY ADDED ARTISTS (2026 New Wave & Breakthroughs) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-charcoal via-charcoal to-royal-dark/20 border border-white/[0.08] p-6 sm:p-10 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-72 h-72 bg-royal/15 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4 relative z-10">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-royal/30 to-gold/20 border border-gold/40 text-xs font-bold text-gold-light uppercase tracking-wider">
+                <i class="fa-solid fa-sparkles text-gold"></i> NEW 2026 • Next Generation
+              </span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Recently Added Voices</h2>
+              <p class="text-sm text-zinc-400 mt-1">The boundary-pushing vocalists, producers, and indie poets redefining 2026.</p>
+            </div>
+            <button onclick="filterDirectoryPreset('era', '2026 New Wave')" class="px-4 py-2.5 rounded-full bg-white/[0.07] hover:bg-gold hover:text-obsidian text-xs font-bold text-white transition-all self-start sm:self-auto">
+              Explore 2026 Wave
+            </button>
+          </div>
+
+          <div id="recent-artists-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================== TAB 2: ARTISTS DIRECTORY & INTERACTIVE EXPLORER ==================== -->
+    <div id="view-directory" class="tab-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 space-y-8">
+      <!-- Directory Header -->
+      <div class="border-b border-white/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Complete Archive</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-1">Artists Directory</h1>
+          <p class="text-sm text-zinc-400 mt-2 max-w-2xl">Filter across generations, regions, and musical movements from Cairo and Beirut to Riyadh, Baghdad, and Ramallah.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="directory-result-count" class="text-xs font-semibold px-3.5 py-2 rounded-full bg-charcoal border border-gold/30 text-gold-light">Showing 18 Artists</span>
+          <button onclick="resetDirectoryFilters()" class="text-xs text-zinc-400 hover:text-white underline">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Filter Control Panel -->
+      <div class="bg-charcoal/90 border border-white/[0.08] rounded-2xl p-4 sm:p-6 space-y-5 shadow-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <!-- Directory Search Box -->
+          <div class="md:col-span-5 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 text-sm"></i>
+            <input
+              id="directory-search-input"
+              type="text"
+              placeholder="Filter by artist name, Arabic script, or song..."
+              class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none"
+            />
+          </div>
+
+          <!-- Region Select / Pills -->
+          <div class="md:col-span-4">
+            <label class="block text-[11px] uppercase tracking-wider text-zinc-500 font-bold mb-1">Region</label>
+            <select id="filter-region" onchange="applyDirectoryFilters()" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+              <option value="All">All Regions (Pan-Arab)</option>
+              <option value="Egypt">Egypt (مصر)</option>
+              <option value="Levant">Levant — Lebanon, Syria, Palestine, Jordan</option>
+              <option value="Gulf">Gulf / Khaleeji — Saudi Arabia, UAE, Iraq</option>
+              <option value="Maghreb">Maghreb — Algeria, Morocco, Tunisia</option>
+            </select>
+          </div>
+
+          <!-- Sort Select -->
+          <div class="md:col-span-3">
+            <label class="block text-[11px] uppercase tracking-wider text-zinc-500 font-bold mb-1">Sort By</label>
+            <select id="filter-sort" onchange="applyDirectoryFilters()" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+              <option value="popularity">Popularity (Monthly Listeners)</option>
+              <option value="name">Name (A – Z)</option>
+              <option value="era">Era (Newest to Classic)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Genre Filter Pills -->
+        <div class="space-y-2">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-bold block">Genre & Sound</span>
+          <div id="genre-filter-pills" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Era Filter Pills -->
+        <div class="space-y-2">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-bold block">Musical Era</span>
+          <div id="era-filter-pills" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtered Artists Grid -->
+      <div id="directory-artists-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: GENRES, ERAS & CURATED COLLECTIONS ==================== -->
+    <div id="view-genres" class="tab-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 space-y-12">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Sonic Movements</span>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-1">Genres, Maqamat & Eras</h1>
+        <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
+          Explore the foundational pillars of Arabic music. Click any collection below to launch a curated continuous listening queue or inspect the artists pioneering each sound.
+        </p>
+      </div>
+
+      <div id="genres-collections-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: EDITORIAL MAGAZINE ==================== -->
+    <div id="view-editorial" class="tab-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 space-y-12">
+      <div class="border-b border-white/10 pb-8">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-royal-light">Arabian Voices Quarterly</span>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2">Essays, Legacy & Cultural Chronicles</h1>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl">Deep-dive music journalism exploring how quarter-tone orchestration, poetry, and modern synth-production bridge generations.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Feature Essay 1 -->
+        <article class="luxury-card rounded-3xl overflow-hidden flex flex-col justify-between p-7">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs text-gold">
+              <span class="uppercase tracking-widest font-bold">Golden Age Monograph</span>
+              <span>8 Min Read</span>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-white leading-snug">First Thursdays in Cairo: How Umm Kulthum Turned Radio Into a Sacred Ritual</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              For four decades, streets from Casablanca to Baghdad fell silent at 9:30 PM as Umm Kulthum stepped before the microphone, stretching a single verse across forty-five minutes of improvisational Tarab.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+            <button onclick="openArtistModal('umm-kulthum')" class="text-xs font-bold text-gold-light hover:underline">Read Full Artist Dossier →</button>
+            <button onclick="playArtistFirstTrack('umm-kulthum')" class="w-9 h-9 rounded-full bg-gold/15 text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition-all">
+              <i class="fa-solid fa-play text-xs"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Feature Essay 2 -->
+        <article class="luxury-card rounded-3xl overflow-hidden flex flex-col justify-between p-7">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs text-royal-light">
+              <span class="uppercase tracking-widest font-bold">2026 New Wave</span>
+              <span>6 Min Read</span>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-white leading-snug">Masked Mystique & Palestinian-Chilean Soul: Inside the 2026 Arab Alt-Pop Renaissance</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              From TUL8TE's retro-analog anonymity in Cairo to Elyanna's Coachella-shaking Arabic-pop fusion and Saint Levant's trilingual traphouse ballads, a new generation owns global charts without translating its soul.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+            <button onclick="openArtistModal('tul8te')" class="text-xs font-bold text-gold-light hover:underline">Explore TUL8TE & 2026 Wave →</button>
+            <button onclick="playArtistFirstTrack('tul8te')" class="w-9 h-9 rounded-full bg-royal/20 text-royal-light hover:bg-royal hover:text-white flex items-center justify-center transition-all">
+              <i class="fa-solid fa-play text-xs"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Feature Essay 3 -->
+        <article class="luxury-card rounded-3xl overflow-hidden flex flex-col justify-between p-7">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs text-gold">
+              <span class="uppercase tracking-widest font-bold">Mediterranean Pop</span>
+              <span>7 Min Read</span>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-white leading-snug">Four Decades of El Hadaba: Amr Diab's Blueprint for Timeless Arab Pop</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              By fusing Spanish flamenco guitars, Nubian percussion, and lush Mediterranean synths, Amr Diab built an unbroken forty-year bridge between Port Said nostalgia and 2026 club floors.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+            <button onclick="openArtistModal('amr-diab')" class="text-xs font-bold text-gold-light hover:underline">Open Amr Diab Archive →</button>
+            <button onclick="playArtistFirstTrack('amr-diab')" class="w-9 h-9 rounded-full bg-gold/15 text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition-all">
+              <i class="fa-solid fa-play text-xs"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== ARTIST FULL PROFILE MODAL (Spotify + Music Magazine) ==================== -->
+  <div id="artist-profile-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-lg p-3 sm:p-6 flex items-start justify-center">
+    <div id="artist-modal-content" class="relative w-full max-w-4xl bg-charcoal border border-gold/30 rounded-3xl shadow-2xl overflow-hidden my-4 sm:my-8 animate-modal">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </div>
+
+  <!-- ==================== SAVED VOICES FAVORITES DRAWER ==================== -->
+  <div id="saved-drawer-overlay" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-charcoal border-l border-gold/25 h-full flex flex-col justify-between p-6 overflow-y-auto animate-modal">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-white">Saved Voices</h3>
+            <p class="text-xs text-zinc-400">Your personal anthology of Arab artists & tracks</p>
+          </div>
+          <button onclick="toggleSavedDrawer(false)" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-300">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div id="saved-drawer-list" class="mt-6 space-y-3">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 mt-6">
+        <button onclick="playAllSavedArtists()" class="w-full py-3 rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-dark text-obsidian font-bold text-sm shadow-gold-glow hover:brightness-110 transition-all">
+          <i class="fa-solid fa-play mr-2"></i>Play Saved Collection
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PERSISTENT SPOTIFY-STYLE BOTTOM AUDIO PLAYER ==================== -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 bg-obsidian/95 backdrop-blur-2xl border-t border-gold/25 px-3 sm:px-6 py-2.5 sm:py-3 shadow-[0_-15px_40px_rgba(0,0,0,0.85)]">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6">
+      
+      <!-- Left: Now Playing Track & Artist Info -->
+      <div class="flex items-center gap-3 min-w-0 w-1/3 sm:w-[30%]">
+        <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-gold/35 shrink-0 bg-charcoal">
+          <img id="player-cover" src="" alt="Current Artist" class="w-full h-full object-cover" />
+          <!-- Animated Equalizer Overlay -->
+          <div id="player-eq" class="paused-eq absolute inset-0 bg-black/45 flex items-end justify-center gap-0.5 p-2">
+            <span class="eq-bar w-1 h-4 bg-gold rounded-full"></span>
+            <span class="eq-bar w-1 h-5 bg-gold-light rounded-full"></span>
+            <span class="eq-bar w-1 h-3.5 bg-royal-light rounded-full"></span>
+            <span class="eq-bar w-1 h-4.5 bg-gold rounded-full"></span>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <p id="player-track-title" class="text-xs sm:text-sm font-bold text-white truncate">Enta Omri (أنت عمري)</p>
+            <span id="player-maqam-badge" class="hidden md:inline-block px-2 py-0.5 rounded bg-gold/15 text-gold-light text-[10px] font-semibold shrink-0">Maqam Kurd</span>
+          </div>
+          <button id="player-artist-link" onclick="openCurrentPlayerArtist()" class="text-[11px] sm:text-xs text-zinc-400 hover:text-gold-light truncate block text-left">
+            Umm Kulthum • أم كلثوم
+          </button>
+        </div>
+        <button id="player-fav-btn" onclick="toggleFavoriteCurrentArtist()" class="hidden sm:flex w-8 h-8 rounded-full hover:bg-white/10 items-center justify-center text-zinc-400 hover:text-gold transition-colors shrink-0" title="Save Artist">
+          <i class="fa-regular fa-heart text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Center: Playback Controls & Progress Scrubber -->
+      <div class="flex flex-col items-center flex-1 max-w-xl">
+        <div class="flex items-center gap-4 sm:gap-6">
+          <button onclick="prevTrack()" class="text-zinc-400 hover:text-white transition-colors p-1" title="Previous Track">
+            <i class="fa-solid fa-backward-step text-sm sm:text-base"></i>
+          </button>
+          <button id="player-play-btn" onclick="togglePlayPause()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-gold-light to-gold text-obsidian flex items-center justify-center shadow-gold-glow hover:scale-105 active:scale-95 transition-transform" title="Play / Pause">
+            <i id="player-play-icon" class="fa-solid fa-play text-xs sm:text-sm ml-0.5"></i>
+          </button>
+          <button onclick="nextTrack()" class="text-zinc-400 hover:text-white transition-colors p-1" title="Next Track">
+            <i class="fa-solid fa-forward-step text-sm sm:text-base"></i>
+          </button>
+        </div>
+
+        <div class="w-full flex items-center gap-2.5 mt-1.5">
+          <span id="player-current-time" class="text-[10px] text-zinc-400 font-mono w-8 text-right">0:00</span>
+          <input id="player-progress" type="range" min="0" max="100" value="0" oninput="scrubProgress(this.value)" class="gold-slider flex-1" />
+          <span id="player-total-time" class="text-[10px] text-zinc-400 font-mono w-8">0:45</span>
+        </div>
+      </div>
+
+      <!-- Right: Web Audio Maqam Synthesizer Status & Volume -->
+      <div class="hidden md:flex items-center justify-end gap-3 w-[30%]">
+        <span class="text-[11px] text-zinc-500 flex items-center gap-1.5">
+          <i class="fa-solid fa-wave-square text-royal-light"></i>
+          <span>Oud Maqam Synth</span>
+        </span>
+        <div class="flex items-center gap-2 w-28">
+          <i id="volume-icon" class="fa-solid fa-volume-high text-zinc-400 text-xs"></i>
+          <input id="player-volume" type="range" min="0" max="100" value="75" oninput="setPlayerVolume(this.value)" class="gold-slider w-full" />
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC & DATA ==================== -->
+  <script>
+    // =========================================================================
+    // 1. PORTRAIT SVG FALLBACK GENERATOR (Guarantees zero broken images ever)
+    // =========================================================================
+    function createEditorialFallbackSVG(name, arabicName, accent = '#D4AF37') {
+      const initials = name
+        .split(' ')
+        .map(w => w[0])
+        .slice(0, 2)
+        .join('')
+        .toUpperCase();
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#181824"/>
+              <stop offset="55%" stop-color="#0D0D14"/>
+              <stop offset="100%" stop-color="#221538"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="38%" r="48%">
+              <stop offset="0%" stop-color="${accent}" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="600" height="750" fill="url(#bg)"/>
+          <rect width="600" height="750" fill="url(#glow)"/>
+          <g fill="none" stroke="${accent}" stroke-opacity="0.22" stroke-width="1.5">
+            <polygon points="300,110 355,245 490,300 355,355 300,490 245,355 110,300 245,245"/>
+            <circle cx="300" cy="300" r="135"/>
+            <circle cx="300" cy="300" r="95" stroke="#A855F7" stroke-opacity="0.3"/>
+          </g>
+          <text x="300" y="315" text-anchor="middle" fill="#F3D98B" font-family="Georgia, serif" font-size="76" font-weight="bold" letter-spacing="6">${initials}</text>
+          <text x="300" y="385" text-anchor="middle" fill="#D4AF37" font-family="serif" font-size="38">${arabicName}</text>
+          <text x="300" y="640" text-anchor="middle" fill="#A1A1AA" font-family="sans-serif" font-size="18" letter-spacing="5">ARABIAN VOICES</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function handleImageError(imgEl, name, arabicName) {
+      imgEl.onerror = null;
+      imgEl.src = createEditorialFallbackSVG(name, arabicName);
+    }
+
+    // =========================================================================
+    // 2. CURATED 18-ARTIST DATASET (Golden Age Legends to 2026 New Wave)
+    // =========================================================================
+    const ARTISTS_DATA = [
+      {
+        id: 'umm-kulthum',
+        name: 'Umm Kulthum',
+        arabicName: 'أم كلثوم',
+        honorific: 'Star of the East • كوكب الشرق',
+        country: 'Egypt',
+        region: 'Egypt',
+        genre: 'Classical & Tarab',
+        era: 'Golden Age Legends',
+        activeYears: '1923 – 1975',
+        monthlyListeners: '14.8M',
+        popularityScore: 99,
+        featured: true,
+        heroSpotlight: true,
+        trendingRank: null,
+        isNew2026: false,
+        maqam: 'Maqam Kurd',
+        image: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80',
+        quote: 'The voice that united an entire civilization every first Thursday of the month.',
+        bio: [
+          'Born in Tamay ez-Zahayra in the Nile Delta, Umm Kulthum rose from reciting classical Arabic poetry in rural villages to becoming the undisputed sovereign of Arabic music. Her contralto voice possessed extraordinary vocal power, breath control, and emotional nuance capable of commanding orchestras for hours.',
+          'More than five decades after her passing, her live recordings remain the gold standard of Tarab—the ecstatic emotional state forged between singer and listener.'
+        ],
+        milestones: ['Sold over 80 million records worldwide', 'Legendary 1967 Olympia Paris concert', 'Collaborated with Mohamed Abdel Wahab & Baligh Hamdi'],
+        albums: [
+          { title: 'Enta Omri', year: '1964' },
+          { title: 'Al Atlal', year: '1966' },
+          { title: 'Alf Leila Wa Leila', year: '1969' }
+        ],
+        songs: [
+          { title: 'Enta Omri (أنت عمري)', year: '1964', duration: '0:48', maqam: 'kurd', streams: '310M' },
+          { title: 'Alf Leila Wa Leila (ألف ليلة وليلة)', year: '1969', duration: '0:45', maqam: 'nahawand', streams: '245M' },
+          { title: 'Al Atlal (الأطلال)', year: '1966', duration: '0:50', maqam: 'hijaz', streams: '198M' }
+        ]
+      },
+      {
+        id: 'amr-diab',
+        name: 'Amr Diab',
+        arabicName: 'عمرو دياب',
+        honorific: 'El Hadaba • الهضبة',
+        country: 'Egypt',
+        region: 'Egypt',
+        genre: 'Arab Pop',
+        era: 'Modern Titans',
+        activeYears: '1983 – Present',
+        monthlyListeners: '24.6M',
+        popularityScore: 100,
+        featured: true,
+        heroSpotlight: true,
+        trendingRank: 2,
+        isNew2026: false,
+        maqam: 'Maqam Nahawand',
+        image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80',
+        quote: 'Four decades at the summit of Mediterranean pop, constantly reinventing the pulse of Cairo.',
+        bio: [
+          'Known across the Arab world as "El Hadaba" (The Plateau), Amr Diab pioneered Mediterranean Pop by blending classical Egyptian melodies with Spanish flamenco guitar, Latin percussion, and sleek electronic production.',
+          'A seven-time World Music Award winner and Guinness World Record holder, Diab continues to dominate 2026 streaming charts across Cairo, Dubai, and Riyadh.'
+        ],
+        milestones: ['Guinness World Record for Most World Music Awards by a Middle Eastern Artist', 'Global breakthrough with "Nour El Ain" (1996)', 'Over 35 studio albums spanning four decades'],
+        albums: [
+          { title: 'Nour El Ain', year: '1996' },
+          { title: 'Tamally Maak', year: '2000' },
+          { title: 'Makanak', year: '2024' }
+        ],
+        songs: [
+          { title: 'Tamally Maak (تملي معاك)', year: '2000', duration: '0:44', maqam: 'nahawand', streams: '520M' },
+          { title: 'Nour El Ain (نور العين)', year: '1996', duration: '0:42', maqam: 'hijaz', streams: '485M' },
+          { title: 'Ya Ana Ya La (يا أنا يا لأ)', year: '2021', duration: '0:40', maqam: 'kurd', streams: '340M' }
+        ]
+      },
+      {
+        id: 'fairuz',
+        name: 'Fairuz',
+        arabicName: 'فيروز',
+        honorific: 'Ambassador to the Stars • سفيرتنا إلى النجوم',
+        country: 'Lebanon',
+        region: 'Levant',
+        genre: 'Classical & Tarab',
+        era: 'Golden Age Legends',
+        activeYears: '1950 – Present',
+        monthlyListeners: '16.2M',
+        popularityScore: 98,
+        featured: true,
+        heroSpotlight: true,
+        trendingRank: null,
+        isNew2026: false,
+        maqam: 'Maqam Rast',
+        image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80',
+        quote: 'Morning coffee across the Levant has only one soundtrack—the crystalline serenity of Fairuz.',
+        bio: [
+          'Nouhad Haddad, revered globally as Fairuz, is the poetic soul of Lebanon and the Levant. Together with the Rahbani Brothers and later her son Ziad Rahbani, she crafted a luminous fusion of Levantine folk, Byzantine hymnody, symphonic orchestration, and jazz.',
+          'Her morning broadcasts remain an inseparable daily ritual from Beirut and Damascus to Amman and Jerusalem.'
+        ],
+        milestones: ['Starred in over 20 iconic Rahbani musical plays', 'Performed at Royal Albert Hall & Carnegie Hall', 'Awarded France’s Commandeur des Arts et des Lettres'],
+        albums: [
+          { title: 'Kifak Inta', year: '1991' },
+          { title: 'Wahdon', year: '1979' },
+          { title: 'Bebalee', year: '2017' }
+        ],
+        songs: [
+          { title: 'Kifak Inta (كيفك إنت)', year: '1991', duration: '0:45', maqam: 'rast', streams: '295M' },
+          { title: 'Li Beirut (لبيروت)', year: '1984', duration: '0:48', maqam: 'nahawand', streams: '270M' },
+          { title: 'Saalouni El Nas (سألوني الناس)', year: '1973', duration: '0:43', maqam: 'bayati', streams: '240M' }
+        ]
+      },
+      {
+        id: 'elyanna',
+        name: 'Elyanna',
+        arabicName: 'إليانا',
+        honorific: 'Global Arab-Pop Vanguard',
+        country: 'Palestine / Chile',
+        region: 'Levant',
+        genre: 'Indie & Alt',
+        era: '2026 New Wave',
+        activeYears: '2019 – Present',
+        monthlyListeners: '11.4M',
+        popularityScore: 94,
+        featured: true,
+        heroSpotlight: true,
+        trendingRank: 3,
+        isNew2026: true,
+        maqam: 'Maqam Hijaz',
+        image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80',
+        quote: 'Bringing Palestinian quarter-tones and theatrical Arab-pop glamour to the world’s biggest stages.',
+        bio: [
+          'Born in Nazareth to a Palestinian-Chilean family of poets and musicians, Elyanna made history as the first artist to perform an entirely Arabic-language set at Coachella.',
+          'Blending hypnotic Maqam Hijaz vocal runs with R&B basslines and cinematic visuals, she stands at the forefront of the 2026 global Arab-pop wave.'
+        ],
+        milestones: ['First full Arabic-language set at Coachella', 'Featured on Coldplay’s "We Pray" world tour', 'Critically acclaimed debut album "Woledto"'],
+        albums: [
+          { title: 'Woledto', year: '2024' },
+          { title: 'Elyanna II', year: '2022' }
+        ],
+        songs: [
+          { title: 'Ganeni (جنني)', year: '2024', duration: '0:41', maqam: 'hijaz', streams: '165M' },
+          { title: 'Ala Bali (على بالي)', year: '2023', duration: '0:44', maqam: 'kurd', streams: '142M' },
+          { title: 'Olive Branch (غصن زيتون)', year: '2024', duration: '0:46', maqam: 'bayati', streams: '118M' }
+        ]
+      },
+      {
+        id: 'tul8te',
+        name: 'TUL8TE',
+        arabicName: 'توليت',
+        honorific: 'Cairo’s Masked Indie Phenomenon',
+        country: 'Egypt',
+        region: 'Egypt',
+        genre: 'Indie & Alt',
+        era: '2026 New Wave',
+        activeYears: '2023 – Present',
+        monthlyListeners: '13.9M',
+        popularityScore: 96,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: 1,
+        isNew2026: true,
+        maqam: 'Maqam Kurd',
+        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
+        quote: 'Behind the signature white mask lies Egypt’s most captivating retro-pop storyteller.',
+        bio: [
+          'Wrapped in mystery and a signature white balaclava, Cairo artist TUL8TE sparked a cultural phenomenon across Egypt and the wider Arab world with his nostalgic 90s-inspired synth-pop and raw, heartfelt lyricism.',
+          'His viral hits like "Habeebi Leih" and 2026 chart-topper "Lola El Banat" have redefined contemporary Egyptian indie-pop.'
+        ],
+        milestones: ['#1 Billboard Arabia Artist 100 chart-topper', 'Over 400M streams across debut album "Cocktail Ghona’i"', 'Sold-out masked arena performances in Cairo & Dubai'],
+        albums: [
+          { title: 'Cocktail Ghona’i', year: '2024' },
+          { title: 'Narein', year: '2025' }
+        ],
+        songs: [
+          { title: 'Lola El Banat (لولا البنات)', year: '2026', duration: '0:42', maqam: 'kurd', streams: '195M' },
+          { title: 'Habeebi Leih (حبيبي ليه)', year: '2024', duration: '0:44', maqam: 'nahawand', streams: '260M' },
+          { title: 'Mateegy Aadi Aleiky (ماتيجي أعدي عليكي)', year: '2024', duration: '0:40', maqam: 'rast', streams: '185M' }
+        ]
+      },
+      {
+        id: 'abdel-halim',
+        name: 'Abdel Halim Hafez',
+        arabicName: 'عبد الحليم حافظ',
+        honorific: 'The Dark-Skinned Nightingale • العندليب الأسمر',
+        country: 'Egypt',
+        region: 'Egypt',
+        genre: 'Classical & Tarab',
+        era: 'Golden Age Legends',
+        activeYears: '1951 – 1977',
+        monthlyListeners: '12.5M',
+        popularityScore: 95,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: null,
+        isNew2026: false,
+        maqam: 'Maqam Bayati',
+        image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80',
+        quote: 'Every romantic ballad in modern Arabic cinema echoes the vulnerability of El Andaleeb.',
+        bio: [
+          'Abdel Halim Hafez transformed Arabic romantic song with an intimate, conversational vocal delivery that spoke directly to the youth of the 1950s, 60s, and 70s.',
+          'Starring in sixteen beloved musical films and collaborating closely with composer Baligh Hamdi, his timeless anthems remain foundational to Arab romance.'
+        ],
+        milestones: ['Starred in 16 classic Egyptian musical films', 'Iconic concert series at Cairo’s Sporting Club', 'Immortalized as one of the Big Four of Arabic Music'],
+        albums: [
+          { title: 'Zay El Hawa', year: '1970' },
+          { title: 'Qariat Al Fingan', year: '1976' }
+        ],
+        songs: [
+          { title: 'Zay El Hawa (زي الهوى)', year: '1970', duration: '0:46', maqam: 'bayati', streams: '215M' },
+          { title: 'Ahwak (أهواك)', year: '1953', duration: '0:41', maqam: 'kurd', streams: '240M' },
+          { title: 'Qariat Al Fingan (قارئة الفنجان)', year: '1976', duration: '0:50', maqam: 'hijaz', streams: '180M' }
+        ]
+      },
+      {
+        id: 'elissa',
+        name: 'Elissa',
+        arabicName: 'إليسا',
+        honorific: 'Queen of Emotions • ملكة الإحساس',
+        country: 'Lebanon',
+        region: 'Levant',
+        genre: 'Arab Pop',
+        era: '90s–2000s Icons',
+        activeYears: '1998 – Present',
+        monthlyListeners: '15.4M',
+        popularityScore: 95,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: 6,
+        isNew2026: false,
+        maqam: 'Maqam Kurd',
+        image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=900&q=80',
+        quote: 'Intimate confessionals set to lush orchestral pop that defined two decades of Levantine heartbreak.',
+        bio: [
+          'With over 30 million albums sold, Lebanese icon Elissa earned the title "Queen of Emotions" for her husky, deeply expressive vocal timbre and fearless storytelling.',
+          'Her catalog of romantic ballads and empowering anthems continues to resonate with millions across generations.'
+        ],
+        milestones: ['Three-time World Music Award winner', 'First Lebanese artist to receive the World Music Award (2005)', 'Over 4.5 billion cumulative digital streams'],
+        albums: [
+          { title: 'Ayami Beek', year: '2007' },
+          { title: 'Ila Kol Elli Bihebbouni', year: '2018' },
+          { title: 'Ana Sekketen', year: '2024' }
+        ],
+        songs: [
+          { title: 'Baddy Doub (بدي دوب)', year: '1998', duration: '0:42', maqam: 'kurd', streams: '230M' },
+          { title: 'Aa Bali Habibi (على بالي حبيبي)', year: '2009', duration: '0:45', maqam: 'nahawand', streams: '315M' },
+          { title: 'Ana Sekketen (أنا سكتين)', year: '2024', duration: '0:43', maqam: 'bayati', streams: '125M' }
+        ]
+      },
+      {
+        id: 'nancy-ajram',
+        name: 'Nancy Ajram',
+        arabicName: 'نانسي عجرم',
+        honorific: 'Queen of Arab Pop • أيقونة البوب العربي',
+        country: 'Lebanon',
+        region: 'Levant',
+        genre: 'Arab Pop',
+        era: '90s–2000s Icons',
+        activeYears: '1998 – Present',
+        monthlyListeners: '17.1M',
+        popularityScore: 96,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: 5,
+        isNew2026: false,
+        maqam: 'Maqam Rast',
+        image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80',
+        quote: 'Effortless charm, infectious melodies, and joyful Levantine-Egyptian pop brilliance.',
+        bio: [
+          'Nancy Ajram reshaped modern Arabic pop in the early 2000s with era-defining hits like "Akhasmak Ah" and "Ya Tabtab", bringing warmth, theatricality, and Pan-Arab appeal to every release.',
+          'Named among the most influential figures in the Middle East, she remains an undisputed streaming powerhouse.'
+        ],
+        milestones: ['Three-time World Music Award winner', 'Over 30 million records sold worldwide', 'Coach on The Voice Kids & Arab Idol'],
+        albums: [
+          { title: 'Ya Salam', year: '2003' },
+          { title: 'Ya Tabtab...Wa Dallaa', year: '2006' },
+          { title: 'Nancy 10', year: '2021' }
+        ],
+        songs: [
+          { title: 'Ya Tabtab (يا طبطب)', year: '2006', duration: '0:41', maqam: 'rast', streams: '360M' },
+          { title: 'Akhasmak Ah (أخاصمك آه)', year: '2003', duration: '0:43', maqam: 'bayati', streams: '325M' },
+          { title: 'Salamat (سلامات)', year: '2021', duration: '0:40', maqam: 'kurd', streams: '210M' }
+        ]
+      },
+      {
+        id: 'sherine',
+        name: 'Sherine Abdel-Wahab',
+        arabicName: 'شيرين عبد الوهاب',
+        honorific: 'Voice of Egypt • صوت مصر',
+        country: 'Egypt',
+        region: 'Egypt',
+        genre: 'Arab Pop',
+        era: '90s–2000s Icons',
+        activeYears: '2000 – Present',
+        monthlyListeners: '18.3M',
+        popularityScore: 97,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: 4,
+        isNew2026: false,
+        maqam: 'Maqam Bayati',
+        image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80',
+        quote: 'Unfiltered soul and powerhouse Egyptian vocal artistry that turns every lyric into shared memory.',
+        bio: [
+          'From her breakout single "Ah Ya Leil" to modern classics like "Kalam Eineh" and "Masha’er", Sherine Abdel-Wahab carries the torch of authentic Egyptian vocal emotion.',
+          'Her ability to move effortlessly between delicate intimacy and soaring Tarab climaxes makes her one of the most beloved voices in the Arab world.'
+        ],
+        milestones: ['Topped Billboard Arabia Artist 100 multiple times', 'Iconic performances at Carthage & Baalbek Festivals', 'Multi-platinum pan-Arab discography'],
+        albums: [
+          { title: 'Garh Tany', year: '2003' },
+          { title: 'Nassay', year: '2018' }
+        ],
+        songs: [
+          { title: 'Kalam Eineh (كلام عينيه)', year: '2018', duration: '0:44', maqam: 'kurd', streams: '410M' },
+          { title: 'Masha’er (مشاعر)', year: '2013', duration: '0:46', maqam: 'nahawand', streams: '390M' },
+          { title: 'Sabry Aalil (صبري قليل)', year: '2003', duration: '0:42', maqam: 'bayati', streams: '350M' }
+        ]
+      },
+      {
+        id: 'al-shami',
+        name: 'AL SHAMI',
+        arabicName: 'الشامي',
+        honorific: 'Damascene Chart Phenomenon',
+        country: 'Syria',
+        region: 'Levant',
+        genre: 'Arab Pop',
+        era: '2026 New Wave',
+        activeYears: '2021 – Present',
+        monthlyListeners: '14.2M',
+        popularityScore: 95,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: 7,
+        isNew2026: true,
+        maqam: 'Maqam Hijaz',
+        image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
+        quote: 'Fusing Damascene poetic longing with modern Levantine pop hooks.',
+        bio: [
+          'Syrian singer-songwriter AL SHAMI has taken streaming platforms by storm with poignant, richly melodic Levantine anthems that bridge traditional Syrian vocal inflection with contemporary production.',
+          'His back-to-back viral smashes have made him one of the fastest-rising stars of 2026.'
+        ],
+        milestones: ['Multiple #1 hits on Billboard Arabia Hot 100', 'Winner of Joy Awards Favorite Song', 'Over 1 billion YouTube & Spotify views'],
+        albums: [
+          { title: 'Ya Leil W Ya Ein', year: '2024' }
+        ],
+        songs: [
+          { title: 'Ya Leil W Ya Ein (يا ليل ويالعين)', year: '2023', duration: '0:43', maqam: 'hijaz', streams: '380M' },
+          { title: 'Sabran (صبراً)', year: '2024', duration: '0:45', maqam: 'kurd', streams: '260M' },
+          { title: 'Taa (تعى)', year: '2026', duration: '0:41', maqam: 'bayati', streams: '145M' }
+        ]
+      },
+      {
+        id: 'kadim-al-sahir',
+        name: 'Kadim Al Sahir',
+        arabicName: 'كاظم الساهر',
+        honorific: 'The Caesar of Arabic Song • قيصر الأغنية العربية',
+        country: 'Iraq',
+        region: 'Gulf',
+        genre: 'Classical & Tarab',
+        era: '90s–2000s Icons',
+        activeYears: '1984 – Present',
+        monthlyListeners: '11.9M',
+        popularityScore: 94,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: null,
+        isNew2026: false,
+        maqam: 'Maqam Bayati',
+        image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=80',
+        quote: 'Giving orchestral symphonic voice to the immortal love poetry of Nizar Qabbani.',
+        bio: [
+          'Born in Mosul, Iraq, Kadim Al Sahir is celebrated across the globe as "The Caesar of Arabic Song". Trained at the Baghdad Music Institute, he elevated modern Arabic pop into high literary art by setting Nizar Qabbani’s classical Arabic verses to sweeping orchestral arrangements.',
+          'His commanding baritone and poetic gravitas remain unmatched.'
+        ],
+        milestones: ['Over 100 million albums sold globally', 'Historic partnership with Syrian poet Nizar Qabbani', 'Performed at Royal Albert Hall & Sydney Opera House'],
+        albums: [
+          { title: 'Ana Wa Laila', year: '1997' },
+          { title: 'Hafiat Al Qadamayn', year: '2003' },
+          { title: 'Ma’a Al Hob', year: '2024' }
+        ],
+        songs: [
+          { title: 'Ana Wa Laila (أنا وليلى)', year: '1997', duration: '0:49', maqam: 'bayati', streams: '275M' },
+          { title: 'Zidini Ishqan (زيديني عشقاً)', year: '1995', duration: '0:47', maqam: 'nahawand', streams: '230M' },
+          { title: 'Qouli Ohibbouka (قولي أحبك)', year: '1999', duration: '0:44', maqam: 'kurd', streams: '195M' }
+        ]
+      },
+      {
+        id: 'hussain-al-jassmi',
+        name: 'Hussain Al Jassmi',
+        arabicName: 'حسين الجسمي',
+        honorific: 'The Extraordinary Voice • الصوت الاستثنائي',
+        country: 'UAE',
+        region: 'Gulf',
+        genre: 'Khaleeji',
+        era: 'Modern Titans',
+        activeYears: '1996 – Present',
+        monthlyListeners: '13.4M',
+        popularityScore: 93,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: null,
+        isNew2026: false,
+        maqam: 'Maqam Rast',
+        image: 'https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=900&q=80',
+        quote: 'Bridging Emirati Khaleeji rhythms and celebratory Egyptian anthems with effortless warmth.',
+        bio: [
+          'Hailing from Khor Fakkan in the United Arab Emirates, Hussain Al Jassmi is one of the Gulf’s most beloved ambassadors, equally celebrated for deep Khaleeji ballads and joyful pan-Arab hits like "Boshret Kheir" and "Bel Bont El Areed".',
+          'His rich vocal agility shines across Emirati, Saudi, and Egyptian dialects alike.'
+        ],
+        milestones: ['First Arab artist to perform at the Vatican Christmas Concert', 'Over 1.5 billion views on "Bel Bont El Areed"', 'Murex d’Or Best Arab Male Singer'],
+        albums: [
+          { title: 'Al Jassmi 2010', year: '2010' },
+          { title: 'Bel Bont El Areed', year: '2020' }
+        ],
+        songs: [
+          { title: 'Bel Bont El Areed (بالبنط العريض)', year: '2020', duration: '0:42', maqam: 'rast', streams: '640M' },
+          { title: 'Boshret Kheir (بشرة خير)', year: '2014', duration: '0:44', maqam: 'rast', streams: '580M' },
+          { title: 'Seta El Sobh (ستة الصبح)', year: '2010', duration: '0:43', maqam: 'kurd', streams: '290M' }
+        ]
+      },
+      {
+        id: 'mohamed-abdo',
+        name: 'Mohamed Abdo',
+        arabicName: 'محمد عبده',
+        honorific: 'Artist of the Arabs • فنان العرب',
+        country: 'Saudi Arabia',
+        region: 'Gulf',
+        genre: 'Khaleeji',
+        era: 'Golden Age Legends',
+        activeYears: '1961 – Present',
+        monthlyListeners: '10.8M',
+        popularityScore: 93,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: null,
+        isNew2026: false,
+        maqam: 'Maqam Hijaz',
+        image: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=900&q=80',
+        quote: 'The towering pillar of Saudi and Khaleeji musical heritage for over sixty years.',
+        bio: [
+          'Revered across the Arabian Peninsula as "Fannan Al Arab" (Artist of the Arabs), Mohamed Abdo codified modern Khaleeji music by elevating Hijazi and Najdi melodies onto grand orchestral stages.',
+          'His marathon live concerts in Riyadh, Jeddah, and London remain legendary cultural events.'
+        ],
+        milestones: ['Over 60 years of continuous musical excellence', 'Iconic masterworks "Al Amakin" & "Abaad"', 'Honored with Saudi Arabia’s highest cultural distinctions'],
+        albums: [
+          { title: 'Al Amakin', year: '2005' },
+          { title: 'Abaad', year: '1977' }
+        ],
+        songs: [
+          { title: 'Al Amakin (الأماكن)', year: '2005', duration: '0:49', maqam: 'hijaz', streams: '240M' },
+          { title: 'Abaad (أبعاد)', year: '1977', duration: '0:46', maqam: 'bayati', streams: '185M' },
+          { title: 'Bent El Nour (بنت النور)', year: '2000', duration: '0:45', maqam: 'kurd', streams: '165M' }
+        ]
+      },
+      {
+        id: 'assala',
+        name: 'Assala Nasri',
+        arabicName: 'أصالة نصري',
+        honorific: 'Crown of Tarab • تاج الطرب',
+        country: 'Syria',
+        region: 'Levant',
+        genre: 'Classical & Tarab',
+        era: '90s–2000s Icons',
+        activeYears: '1991 – Present',
+        monthlyListeners: '14.5M',
+        popularityScore: 94,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: null,
+        isNew2026: false,
+        maqam: 'Maqam Hijaz',
+        image: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=900&q=80',
+        quote: 'Thunderous vocal power rooted in Damascene classical tradition and fearless modern emotion.',
+        bio: [
+          'Born in Damascus to acclaimed composer Mostafa Nasri, Assala possesses one of the most technically commanding voices in contemporary Arabic music.',
+          'Whether singing Levantine drama, Egyptian pop, or Khaleeji poetry, her fiery vocal projection never fails to electrify.'
+        ],
+        milestones: ['Over 30 studio albums across Levantine, Egyptian & Khaleeji dialects', 'Global viral phenomenon "Bent Akaber"', 'Joy Awards Best Female Artist'],
+        albums: [
+          { title: 'Law Ta’rafo', year: '1993' },
+          { title: 'Shakhseya Anida', year: '2012' },
+          { title: 'Lahaqt Nafsi', year: '2024' }
+        ],
+        songs: [
+          { title: 'Bent Akaber (بنت أكابر)', year: '2019', duration: '0:45', maqam: 'hijaz', streams: '335M' },
+          { title: 'Aktar (أكثر)', year: '2006', duration: '0:43', maqam: 'kurd', streams: '250M' },
+          { title: 'Shakhseya Anida (شخصية عنيدة)', year: '2012', duration: '0:42', maqam: 'nahawand', streams: '215M' }
+        ]
+      },
+      {
+        id: 'tamer-hosny',
+        name: 'Tamer Hosny',
+        arabicName: 'تامر حسني',
+        honorific: 'Star of the Generation • نجم الجيل',
+        country: 'Egypt',
+        region: 'Egypt',
+        genre: 'Arab Pop',
+        era: 'Modern Titans',
+        activeYears: '2002 – Present',
+        monthlyListeners: '16.8M',
+        popularityScore: 95,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: null,
+        isNew2026: false,
+        maqam: 'Maqam Kurd',
+        image: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=80',
+        quote: 'Singer, composer, and cinema box-office icon whose anthems soundtracked an entire generation.',
+        bio: [
+          'Dubbed "Najm El Geel" (Star of the Generation), Tamer Hosny combines soulful Egyptian R&B-pop melodies with blockbuster cinema appeal.',
+          'Writing and composing many of his biggest hits, he remains a perennial live stadium draw across the Middle East.'
+        ],
+        milestones: ['First Arab artist honored with handprints at TCL Chinese Theatre in Hollywood', 'Guinness World Record for Most Contributions to a Bulletin Board', 'Over 15 chart-topping albums'],
+        albums: [
+          { title: 'Enayyah Bethebbak', year: '2006' },
+          { title: 'Eish Besho’ak', year: '2018' }
+        ],
+        songs: [
+          { title: 'Eish Besho’ak (عيش بشوقك)', year: '2018', duration: '0:41', maqam: 'kurd', streams: '310M' },
+          { title: 'Nour Einy (نور عيني)', year: '2006', duration: '0:44', maqam: 'nahawand', streams: '285M' },
+          { title: 'Helw El Makan (حلو المكان)', year: '2019', duration: '0:40', maqam: 'rast', streams: '295M' }
+        ]
+      },
+      {
+        id: 'wegz',
+        name: 'Wegz',
+        arabicName: 'ويجز',
+        honorific: 'Alexandria’s Trap & Mahraganat Trailblazer',
+        country: 'Egypt',
+        region: 'Egypt',
+        genre: 'Hip-Hop & Trap',
+        era: '2026 New Wave',
+        activeYears: '2017 – Present',
+        monthlyListeners: '12.7M',
+        popularityScore: 94,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: 8,
+        isNew2026: true,
+        maqam: 'Maqam Hijaz',
+        image: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=900&q=80',
+        quote: 'From Wardian in Alexandria to the World Cup Final stage—rewriting the DNA of Arab hip-hop.',
+        bio: [
+          'Born Ahmed Ali in Alexandria’s Wardian neighborhood, Wegz shattered streaming records by fusing razor-sharp Egyptian street poetry with trap 808s and Shaabi rhythms.',
+          'His historic FIFA World Cup Final halftime performance cemented Arab rap as a global force.'
+        ],
+        milestones: ['Performed "Ezz El Arab" at the 2022 FIFA World Cup Final', 'Most-streamed MENA artist on Spotify across multiple years', 'Forbes Middle East 30 Under 30'],
+        albums: [
+          { title: 'Gadwal El Darb', year: '2024' }
+        ],
+        songs: [
+          { title: 'El Bakht (البخت)', year: '2022', duration: '0:43', maqam: 'kurd', streams: '430M' },
+          { title: 'Dorak Gai (دورك جاي)', year: '2020', duration: '0:41', maqam: 'hijaz', streams: '320M' },
+          { title: 'Ezz El Arab (عز العرب)', year: '2022', duration: '0:42', maqam: 'bayati', streams: '240M' }
+        ]
+      },
+      {
+        id: 'saint-levant',
+        name: 'Saint Levant',
+        arabicName: 'سانت ليفانت',
+        honorific: 'Trilingual Levantine Poet',
+        country: 'Palestine / Algeria',
+        region: 'Maghreb',
+        genre: 'Hip-Hop & Trap',
+        era: '2026 New Wave',
+        activeYears: '2020 – Present',
+        monthlyListeners: '9.6M',
+        popularityScore: 91,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: null,
+        isNew2026: true,
+        maqam: 'Maqam Nahawand',
+        image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80',
+        quote: 'Weaving Arabic, French, and English over oud samples and velvety basslines.',
+        bio: [
+          'Raised in Gaza and Amman with Palestinian, Algerian, French, and Serbian roots, Marwan Abdelhamid—known as Saint Levant—crafts deeply personal, multilingual anthems of displacement, romance, and Levantine pride.',
+          'His 2024–2026 releases including "Deira" and "Ma Tlaeinash" earned international acclaim.'
+        ],
+        milestones: ['Coachella 2024 standout performer', 'GQ Middle East Man of the Year', 'Breakout global viral hit "Very Few Friends"'],
+        albums: [
+          { title: 'DEIRA', year: '2024' },
+          { title: 'From Gaza, With Love', year: '2023' }
+        ],
+        songs: [
+          { title: 'Deira (ديرة)', year: '2024', duration: '0:44', maqam: 'nahawand', streams: '145M' },
+          { title: 'Ma Tlaeinash (ما تلاقيناش)', year: '2026', duration: '0:42', maqam: 'kurd', streams: '98M' },
+          { title: 'Very Few Friends', year: '2022', duration: '0:40', maqam: 'bayati', streams: '190M' }
+        ]
+      },
+      {
+        id: 'zeyne',
+        name: 'Zeyne',
+        arabicName: 'زين',
+        honorific: 'Amman’s Neo-Soul & Dabke Innovator',
+        country: 'Jordan / Palestine',
+        region: 'Levant',
+        genre: 'Indie & Alt',
+        era: '2026 New Wave',
+        activeYears: '2021 – Present',
+        monthlyListeners: '7.4M',
+        popularityScore: 90,
+        featured: false,
+        heroSpotlight: false,
+        trendingRank: null,
+        isNew2026: true,
+        maqam: 'Maqam Bayati',
+        image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80',
+        quote: 'Velvety Levantine R&B infused with traditional Palestinian wedding chants and modern electronics.',
+        bio: [
+          'Palestinian-Jordanian singer-songwriter Zeyne has emerged as one of the most refined voices in contemporary Arab alt-R&B.',
+          'Her viral single "Asli Ana" and 2026 release "Aal Rozana" reimagine traditional Levantine folklore for a new generation.'
+        ],
+        milestones: ['Featured on COLORSxSTUDIOS', 'Over 100M streams on "Asli Ana"', 'Billboard Arabia Rising Star honoree'],
+        albums: [
+          { title: 'Awda', year: '2025' }
+        ],
+        songs: [
+          { title: 'Asli Ana (أصلي أنا)', year: '2024', duration: '0:42', maqam: 'bayati', streams: '115M' },
+          { title: 'Aal Rozana (عالروزانا)', year: '2026', duration: '0:44', maqam: 'hijaz', streams: '82M' },
+          { title: 'Minni Ana (مني أنا)', year: '2021', duration: '0:40', maqam: 'kurd', streams: '64M' }
+        ]
+      }
+    ];
+
+    // Curated Genres & Eras Collections Data
+    const COLLECTIONS_DATA = [
+      {
+        id: 'col-tarab',
+        title: 'Classical Tarab & Golden Age',
+        arabic: 'زمن الفن الجميل والطرب الأصيل',
+        description: 'Sweeping Cairo & Beirut orchestras, quarter-tone maqamat, and timeless vocal mastery from Umm Kulthum, Fairuz, Abdel Halim Hafez, and Kadim Al Sahir.',
+        genreFilter: 'Classical & Tarab',
+        accent: 'from-gold/25 via-charcoal to-charcoal',
+        badge: 'Heritage Archive',
+        artistIds: ['umm-kulthum', 'fairuz', 'abdel-halim', 'kadim-al-sahir', 'assala']
+      },
+      {
+        id: 'col-pop',
+        title: 'Mediterranean & Levantine Pop',
+        arabic: 'البوب العربي الحديث',
+        description: 'Sun-drenched Mediterranean guitars, romantic confessions, and stadium-filling hooks led by Amr Diab, Nancy Ajram, Elissa, Sherine, and AL SHAMI.',
+        genreFilter: 'Arab Pop',
+        accent: 'from-royal/25 via-charcoal to-charcoal',
+        badge: 'Pan-Arab Royalty',
+        artistIds: ['amr-diab', 'nancy-ajram', 'elissa', 'sherine', 'tamer-hosny', 'al-shami']
+      },
+      {
+        id: 'col-khaleeji',
+        title: 'Khaleeji Soul & Peninsula Classics',
+        arabic: 'أصالة الخليج والطرب السعودي والإماراتي',
+        description: 'Intricate Samri percussion, poetic Najdi & Hijazi melodies, and grand Gulf celebrations anchored by Mohamed Abdo and Hussain Al Jassmi.',
+        genreFilter: 'Khaleeji',
+        accent: 'from-amber-500/20 via-charcoal to-charcoal',
+        badge: 'Arabian Peninsula',
+        artistIds: ['mohamed-abdo', 'hussain-al-jassmi', 'kadim-al-sahir']
+      },
+      {
+        id: 'col-indie',
+        title: '2026 Indie, Alt-Pop & Arab Trap',
+        arabic: 'الموجة الجديدة ٢٠٢٦',
+        description: 'The boundary-shattering new generation reshaping global music from Cairo, Nazareth, Gaza, and Amman: TUL8TE, Elyanna, Wegz, Saint Levant, and Zeyne.',
+        genreFilter: 'Indie & Alt',
+        accent: 'from-purple-600/25 via-charcoal to-gold/10',
+        badge: 'NEW 2026 Wave',
+        artistIds: ['tul8te', 'elyanna', 'wegz', 'saint-levant', 'zeyne']
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      activeTab: 'home',
+      heroArtistId: 'umm-kulthum',
+      savedArtistIds: JSON.parse(localStorage.getItem('arabian_voices_saved') || '["umm-kulthum", "amr-diab", "fairuz", "tul8te"]'),
+      directoryFilters: {
+        search: '',
+        region: 'All',
+        genre: 'All',
+        era: 'All',
+        sort: 'popularity'
+      },
+      player: {
+        queue: [],
+        currentIndex: 0,
+        isPlaying: false,
+        progress: 0, // 0 to 100
+        durationSec: 45,
+        volume: 0.75,
+        timerInterval: null
+      }
+    };
+
+    // Build initial playback queue from signature tracks
+    function buildDefaultQueue() {
+      state.player.queue = ARTISTS_DATA.map(artist => ({
+        artistId: artist.id,
+        artistName: artist.name,
+        arabicName: artist.arabicName,
+        cover: artist.image,
+        title: artist.songs[0].title,
+        year: artist.songs[0].year,
+        maqam: artist.songs[0].maqam || 'kurd'
+      }));
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API — ARABIC MAQAM OUD / AMBIENT MELODY SYNTHESIZER
+    // =========================================================================
+    let audioCtx = null;
+    let masterGain = null;
+    let synthStepTimer = null;
+    let noteIndex = 0;
+
+    // Frequencies (Hz) reflecting authentic Arabic Maqam intervals
+    const MAQAM_SCALES = {
+      kurd: [293.66, 311.13, 349.23, 392.00, 440.00, 466.16, 523.25, 587.33],      // D Kurd
+      hijaz: [293.66, 311.13, 369.99, 392.00, 440.00, 466.16, 523.25, 587.33],     // D Hijaz
+      nahawand: [261.63, 293.66, 311.13, 349.23, 392.00, 415.30, 493.88, 523.25],  // C Nahawand
+      rast: [261.63, 293.66, 320.24, 349.23, 392.00, 440.00, 480.37, 523.25],      // C Rast (with quarter-tone E half-flat & B half-flat)
+      bayati: [293.66, 320.24, 349.23, 392.00, 440.00, 466.16, 523.25, 587.33]     // D Bayati (with E half-flat)
+    };
+
+    const MELODY_PATTERN = [0, 2, 3, 4, 3, 2, 1, 0, 4, 5, 7, 5, 4, 3, 2, 0];
+
+    function initWebAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = state.player.volume * 0.28;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function pluckOudNote(freq) {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+
+      // Primary plucked string oscillator (triangle + warm sine harmonic)
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const env = audioCtx.createGain();
+
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, now);
+
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 0.5, now); // Warm octave bass resonance
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1600, now);
+      filter.frequency.exponentialRampToValueAtTime(340, now + 0.85);
+
+      env.gain.setValueAtTime(0.001, now);
+      env.gain.linearRampToValueAtTime(0.65, now + 0.025);
+      env.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(env);
+      env.connect(masterGain);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + 1.0);
+      osc2.stop(now + 1.0);
+    }
+
+    function startMaqamSynth() {
+      stopMaqamSynth();
+      try {
+        initWebAudio();
+        const currentTrack = state.player.queue[state.player.currentIndex];
+        const scale = MAQAM_SCALES[currentTrack?.maqam] || MAQAM_SCALES.kurd;
+
+        const triggerStep = () => {
+          if (!state.player.isPlaying) return;
+          const idx = MELODY_PATTERN[noteIndex % MELODY_PATTERN.length];
+          pluckOudNote(scale[idx]);
+          noteIndex++;
+        };
+
+        triggerStep();
+        synthStepTimer = setInterval(triggerStep, 520);
+      } catch (e) {
+        // Graceful fallback if browser blocks audio before gesture
+      }
+    }
+
+    function stopMaqamSynth() {
+      if (synthStepTimer) {
+        clearInterval(synthStepTimer);
+        synthStepTimer = null;
+      }
+    }
+
+    // =========================================================================
+    // 5. AUDIO PLAYER CONTROLS & UI UPDATES
+    // =========================================================================
+    function loadTrack(trackObj, autoPlay = true) {
+      // Check if track already exists in queue
+      const existingIdx = state.player.queue.findIndex(
+        t => t.artistId === trackObj.artistId && t.title === trackObj.title
+      );
+      if (existingIdx !== -1) {
+        state.player.currentIndex = existingIdx;
+      } else {
+        state.player.queue.unshift(trackObj);
+        state.player.currentIndex = 0;
+      }
+
+      state.player.progress = 0;
+      noteIndex = 0;
+      updatePlayerUI();
+
+      if (autoPlay) {
+        playAudio();
+      }
+    }
+
+    function playAudio() {
+      state.player.isPlaying = true;
+      updatePlayerUI();
+      startMaqamSynth();
+
+      clearInterval(state.player.timerInterval);
+      state.player.timerInterval = setInterval(() => {
+        if (!state.player.isPlaying) return;
+        state.player.progress += (100 / state.player.durationSec) * 0.25;
+        if (state.player.progress >= 100) {
+          nextTrack();
+        } else {
+          updateProgressBarUI();
+        }
+      }, 250);
+    }
+
+    function pauseAudio() {
+      state.player.isPlaying = false;
+      stopMaqamSynth();
+      clearInterval(state.player.timerInterval);
+      updatePlayerUI();
+    }
+
+    function togglePlayPause() {
+      if (state.player.isPlaying) {
+        pauseAudio();
+      } else {
+        playAudio();
+      }
+    }
+
+    function nextTrack() {
+      if (state.player.queue.length === 0) return;
+      state.player.currentIndex = (state.player.currentIndex + 1) % state.player.queue.length;
+      state.player.progress = 0;
+      noteIndex = 0;
+      updatePlayerUI();
+      if (state.player.isPlaying) {
+        startMaqamSynth();
+      }
+    }
+
+    function prevTrack() {
+      if (state.player.queue.length === 0) return;
+      state.player.currentIndex =
+        (state.player.currentIndex - 1 + state.player.queue.length) % state.player.queue.length;
+      state.player.progress = 0;
+      noteIndex = 0;
+      updatePlayerUI();
+      if (state.player.isPlaying) {
+        startMaqamSynth();
+      }
+    }
+
+    function scrubProgress(val) {
+      state.player.progress = Number(val);
+      updateProgressBarUI();
+    }
+
+    function setPlayerVolume(val) {
+      state.player.volume = Number(val) / 100;
+      if (masterGain && audioCtx) {
+        masterGain.gain.setValueAtTime(state.player.volume * 0.28, audioCtx.currentTime);
+      }
+      const icon = document.getElementById('volume-icon');
+      if (state.player.volume === 0) {
+        icon.className = 'fa-solid fa-volume-xmark text-zinc-500 text-xs';
+      } else if (state.player.volume < 0.5) {
+        icon.className = 'fa-solid fa-volume-low text-zinc-400 text-xs';
+      } else {
+        icon.className = 'fa-solid fa-volume-high text-zinc-400 text-xs';
+      }
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updateProgressBarUI() {
+      const slider = document.getElementById('player-progress');
+      const curTimeEl = document.getElementById('player-current-time');
+      slider.value = state.player.progress;
+      const elapsed = (state.player.progress / 100) * state.player.durationSec;
+      curTimeEl.textContent = formatSeconds(elapsed);
+    }
+
+    function updatePlayerUI() {
+      const track = state.player.queue[state.player.currentIndex];
+      if (!track) return;
+
+      const coverEl = document.getElementById('player-cover');
+      coverEl.src = track.cover;
+      coverEl.onerror = () => handleImageError(coverEl, track.artistName, track.arabicName);
+
+      document.getElementById('player-track-title').textContent = track.title;
+      document.getElementById('player-artist-link').textContent = `${track.artistName} • ${track.arabicName}`;
+
+      const maqamLabel = 'Maqam ' + (track.maqam.charAt(0).toUpperCase() + track.maqam.slice(1));
+      document.getElementById('player-maqam-badge').textContent = maqamLabel;
+
+      const playIcon = document.getElementById('player-play-icon');
+      const eqEl = document.getElementById('player-eq');
+      if (state.player.isPlaying) {
+        playIcon.className = 'fa-solid fa-pause text-xs sm:text-sm';
+        eqEl.classList.remove('paused-eq');
+      } else {
+        playIcon.className = 'fa-solid fa-play text-xs sm:text-sm ml-0.5';
+        eqEl.classList.add('paused-eq');
+      }
+
+      // Sync Favorite Heart in Player
+      const isFav = state.savedArtistIds.includes(track.artistId);
+      const favBtn = document.getElementById('player-fav-btn');
+      favBtn.innerHTML = isFav
+        ? '<i class="fa-solid fa-heart text-gold text-sm"></i>'
+        : '<i class="fa-regular fa-heart text-sm"></i>';
+
+      updateProgressBarUI();
+    }
+
+    function playArtistFirstTrack(artistId) {
+      const artist = ARTISTS_DATA.find(a => a.id === artistId);
+      if (!artist) return;
+      const song = artist.songs[0];
+      loadTrack({
+        artistId: artist.id,
+        artistName: artist.name,
+        arabicName: artist.arabicName,
+        cover: artist.image,
+        title: song.title,
+        year: song.year,
+        maqam: song.maqam || 'kurd'
+      }, true);
+      showToast(`Now Playing: ${song.title} — ${artist.name}`);
+    }
+
+    function playSpecificSong(artistId, songIndex) {
+      const artist = ARTISTS_DATA.find(a => a.id === artistId);
+      if (!artist || !artist.songs[songIndex]) return;
+      const song = artist.songs[songIndex];
+      loadTrack({
+        artistId: artist.id,
+        artistName: artist.name,
+        arabicName: artist.arabicName,
+        cover: artist.image,
+        title: song.title,
+        year: song.year,
+        maqam: song.maqam || 'kurd'
+      }, true);
+      showToast(`Playing "${song.title}" by ${artist.name}`);
+      // Refresh modal track list if open
+      const modal = document.getElementById('artist-profile-modal');
+      if (!modal.classList.contains('hidden')) {
+        openArtistModal(artistId);
+      }
+    }
+
+    function openCurrentPlayerArtist() {
+      const track = state.player.queue[state.player.currentIndex];
+      if (track) openArtistModal(track.artistId);
+    }
+
+    // =========================================================================
+    // 6. HERO SPOTLIGHT LOGIC
+    // =========================================================================
+    function renderHeroSwitcher() {
+      const spotlightArtists = ARTISTS_DATA.filter(a => a.heroSpotlight);
+      const container = document.getElementById('hero-switcher-pills');
+      container.innerHTML = spotlightArtists.map(artist => {
+        const isActive = artist.id === state.heroArtistId;
+        return `
+          <button
+            onclick="selectHeroArtist('${artist.id}')"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all border ${
+              isActive
+                ? 'bg-gold/20 border-gold text-gold-light shadow-gold-glow'
+                : 'bg-charcoal/80 border-white/10 text-zinc-400 hover:text-white hover:border-white/25'
+            }"
+          >
+            <span>${artist.name}</span>
+            <span class="font-arabic text-sm ${isActive ? 'text-gold' : 'text-zinc-500'}">${artist.arabicName}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectHeroArtist(artistId) {
+      state.heroArtistId = artistId;
+      const artist = ARTISTS_DATA.find(a => a.id === artistId) || ARTISTS_DATA[0];
+
+      document.getElementById('hero-artist-badge').textContent = artist.honorific;
+      document.getElementById('hero-artist-country').textContent = `${artist.country} • ${artist.activeYears}`;
+      document.getElementById('hero-artist-name').textContent = artist.name;
+      document.getElementById('hero-artist-arabic').textContent = artist.arabicName;
+      document.getElementById('hero-artist-quote').textContent = `"${artist.quote}"`;
+      document.getElementById('hero-artist-listeners').textContent = `${artist.monthlyListeners} Monthly Listeners`;
+      document.getElementById('hero-signature-song').textContent = artist.songs[0].title;
+      document.getElementById('hero-signature-maqam').textContent = `${artist.maqam} • ${artist.songs[0].year}`;
+
+      const heroImg = document.getElementById('hero-artist-image');
+      heroImg.src = artist.image;
+      heroImg.alt = artist.name;
+      heroImg.onerror = () => handleImageError(heroImg, artist.name, artist.arabicName);
+
+      renderHeroSwitcher();
+    }
+
+    function playHeroSignatureTrack() {
+      playArtistFirstTrack(state.heroArtistId);
+    }
+
+    function openHeroArtistStory() {
+      openArtistModal(state.heroArtistId);
+    }
+
+    // =========================================================================
+    // 7. HOMEPAGE SECTIONS RENDERING
+    // =========================================================================
+    function renderFeaturedArtists() {
+      const featured = ARTISTS_DATA.filter(a => a.featured);
+      const grid = document.getElementById('featured-artists-grid');
+
+      grid.innerHTML = featured.map(artist => {
+        const isFav = state.savedArtistIds.includes(artist.id);
+        return `
+          <article class="luxury-card rounded-3xl overflow-hidden grid grid-cols-1 sm:grid-cols-12 group">
+            <div class="sm:col-span-5 relative aspect-[4/4] sm:aspect-auto overflow-hidden cursor-pointer" onclick="openArtistModal('${artist.id}')">
+              <img
+                src="${artist.image}"
+                alt="${artist.name}"
+                onerror="handleImageError(this, '${artist.name.replace(/'/g, "\\'")}', '${artist.arabicName}')"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-transparent via-transparent to-charcoal/90"></div>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/30 text-[10px] font-bold uppercase tracking-wider text-gold-light">
+                ${artist.country}
+              </span>
+            </div>
+
+            <div class="sm:col-span-7 p-6 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-royal-light">${artist.honorific}</span>
+                  <button onclick="toggleFavoriteArtist('${artist.id}')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors" title="Save Voice">
+                    <i class="${isFav ? 'fa-solid text-gold' : 'fa-regular text-zinc-400'} fa-heart text-sm"></i>
+                  </button>
+                </div>
+
+                <div class="flex items-baseline gap-2.5 mt-1.5 cursor-pointer" onclick="openArtistModal('${artist.id}')">
+                  <h3 class="font-serif text-2xl font-bold text-white group-hover:text-gold-light transition-colors">${artist.name}</h3>
+                  <span class="font-arabic text-xl text-gold">${artist.arabicName}</span>
+                </div>
+
+                <p class="text-xs sm:text-sm text-zinc-400 italic mt-3 leading-relaxed">"${artist.quote}"</p>
+              </div>
+
+              <div class="pt-3 border-t border-white/[0.07] flex items-center justify-between gap-2">
+                <button onclick="playArtistFirstTrack('${artist.id}')" class="flex items-center gap-2 px-4 py-2 rounded-full bg-gold text-obsidian font-bold text-xs hover:brightness-110 transition-all">
+                  <i class="fa-solid fa-play"></i>
+                  <span>Play Top Hit</span>
+                </button>
+                <button onclick="openArtistModal('${artist.id}')" class="text-xs font-semibold text-zinc-300 hover:text-gold-light transition-colors">
+                  Explore Story →
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderTrendingRow() {
+      const trending = ARTISTS_DATA
+        .filter(a => a.trendingRank !== null)
+        .sort((a, b) => a.trendingRank - b.trendingRank);
+
+      const container = document.getElementById('trending-row-container');
+      container.innerHTML = trending.map(artist => {
+        const topSong = artist.songs[0];
+        return `
+          <div class="snap-start shrink-0 w-64 sm:w-72 luxury-card rounded-2xl p-4 relative group flex flex-col justify-between">
+            <!-- Large Netflix Rank Badge -->
+            <div class="flex items-center justify-between mb-3">
+              <span class="rank-number text-5xl font-extrabold leading-none select-none">#0${artist.trendingRank}</span>
+              <span class="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-[11px] font-bold text-gold-light">
+                <i class="fa-solid fa-arrow-trend-up mr-1 text-gold"></i>${topSong.streams}
+              </span>
+            </div>
+
+            <!-- Portrait with Hover Play Overlay -->
+            <div class="relative rounded-xl overflow-hidden aspect-[4/4] mb-3.5 cursor-pointer" onclick="openArtistModal('${artist.id}')">
+              <img
+                src="${artist.image}"
+                alt="${artist.name}"
+                onerror="handleImageError(this, '${artist.name.replace(/'/g, "\\'")}', '${artist.arabicName}')"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+
+              <button
+                onclick="event.stopPropagation(); playArtistFirstTrack('${artist.id}')"
+                class="absolute bottom-3 right-3 w-11 h-11 rounded-full bg-gold text-obsidian flex items-center justify-center shadow-gold-glow opacity-95 sm:opacity-0 sm:translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+                title="Play ${topSong.title}"
+              >
+                <i class="fa-solid fa-play ml-0.5"></i>
+              </button>
+
+              <div class="absolute bottom-3 left-3 right-14">
+                <p class="text-[10px] uppercase tracking-wider text-gold font-bold">Hot Track</p>
+                <p class="text-xs font-semibold text-white truncate">${topSong.title}</p>
+              </div>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-2 cursor-pointer" onclick="openArtistModal('${artist.id}')">
+              <h3 class="font-serif text-lg font-bold text-white group-hover:text-gold-light truncate">${artist.name}</h3>
+              <span class="font-arabic text-base text-gold shrink-0">${artist.arabicName}</span>
+            </div>
+            <p class="text-xs text-zinc-400 mt-0.5">${artist.country} • ${artist.genre}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function scrollTrendingRow(direction) {
+      const container = document.getElementById('trending-row-container');
+      container.scrollBy({ left: direction * 320, behavior: 'smooth' });
+    }
+
+    function renderPopularArtists() {
+      const popular = [...ARTISTS_DATA]
+        .sort((a, b) => b.popularityScore - a.popularityScore)
+        .slice(0, 6);
+
+      const grid = document.getElementById('popular-artists-grid');
+      grid.innerHTML = popular.map(artist => {
+        const isFav = state.savedArtistIds.includes(artist.id);
+        return `
+          <div class="luxury-card rounded-2xl p-4 text-center flex flex-col items-center group relative">
+            <button
+              onclick="toggleFavoriteArtist('${artist.id}')"
+              class="absolute top-3 right-3 w-7 h-7 rounded-full bg-obsidian/80 border border-white/10 flex items-center justify-center hover:border-gold/50 transition-colors z-10"
+              title="${isFav ? 'Remove from Saved' : 'Save Voice'}"
+            >
+              <i class="${isFav ? 'fa-solid text-gold' : 'fa-regular text-zinc-400'} fa-heart text-xs"></i>
+            </button>
+
+            <div onclick="openArtistModal('${artist.id}')" class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-gold via-royal-light to-gold-light cursor-pointer mb-3.5 shadow-gold-glow">
+              <img
+                src="${artist.image}"
+                alt="${artist.name}"
+                onerror="handleImageError(this, '${artist.name.replace(/'/g, "\\'")}', '${artist.arabicName}')"
+                class="w-full h-full rounded-full object-cover border-2 border-obsidian group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <h3 onclick="openArtistModal('${artist.id}')" class="font-serif font-bold text-base text-white group-hover:text-gold-light cursor-pointer line-clamp-1">${artist.name}</h3>
+            <p class="font-arabic text-sm text-gold leading-tight mt-0.5">${artist.arabicName}</p>
+            <p class="text-[11px] text-zinc-400 mt-1.5">${artist.monthlyListeners} listeners</p>
+
+            <button
+              onclick="playArtistFirstTrack('${artist.id}')"
+              class="mt-3 w-full py-1.5 rounded-full bg-white/[0.06] hover:bg-gold hover:text-obsidian text-[11px] font-semibold text-zinc-200 transition-all"
+            >
+              <i class="fa-solid fa-play mr-1 text-[10px]"></i>Listen
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRecentArtists() {
+      const newWave = ARTISTS_DATA.filter(a => a.isNew2026);
+      const grid = document.getElementById('recent-artists-grid');
+
+      grid.innerHTML = newWave.map(artist => {
+        const isFav = state.savedArtistIds.includes(artist.id);
+        return `
+          <div class="bg-obsidian/80 border border-white/10 hover:border-gold/45 rounded-2xl p-4 flex items-center gap-4 transition-all group">
+            <div onclick="openArtistModal('${artist.id}')" class="relative w-20 h-20 rounded-2xl overflow-hidden shrink-0 cursor-pointer border border-gold/25">
+              <img
+                src="${artist.image}"
+                alt="${artist.name}"
+                onerror="handleImageError(this, '${artist.name.replace(/'/g, "\\'")}', '${artist.arabicName}')"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <span class="absolute bottom-1 left-1 right-1 text-center bg-royal/90 text-[9px] font-extrabold uppercase tracking-wider text-white rounded py-0.5">
+                NEW 2026
+              </span>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 onclick="openArtistModal('${artist.id}')" class="font-serif font-bold text-lg text-white group-hover:text-gold-light truncate cursor-pointer">${artist.name}</h3>
+                <button onclick="toggleFavoriteArtist('${artist.id}')" class="text-zinc-400 hover:text-gold">
+                  <i class="${isFav ? 'fa-solid text-gold' : 'fa-regular'} fa-heart text-xs"></i>
+                </button>
+              </div>
+              <p class="font-arabic text-sm text-gold leading-none">${artist.arabicName}</p>
+              <p class="text-xs text-zinc-400 mt-1.5 truncate">${artist.country} • ${artist.genre}</p>
+              <div class="flex items-center gap-2 mt-2.5">
+                <button onclick="playArtistFirstTrack('${artist.id}')" class="px-3 py-1 rounded-full bg-gold/15 hover:bg-gold text-gold-light hover:text-obsidian text-[11px] font-bold transition-all">
+                  <i class="fa-solid fa-play mr-1"></i>${artist.songs[0].title.split('(')[0].trim()}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. ARTISTS DIRECTORY & INTERACTIVE FILTERING
+    // =========================================================================
+    const GENRE_OPTIONS = ['All', 'Classical & Tarab', 'Arab Pop', 'Indie & Alt', 'Hip-Hop & Trap', 'Khaleeji'];
+    const ERA_OPTIONS = ['All', 'Golden Age Legends', '90s–2000s Icons', 'Modern Titans', '2026 New Wave'];
+
+    function renderDirectoryFilterPills() {
+      const genreContainer = document.getElementById('genre-filter-pills');
+      genreContainer.innerHTML = GENRE_OPTIONS.map(g => {
+        const active = state.directoryFilters.genre === g;
+        return `
+          <button
+            onclick="setDirectoryFilter('genre', '${g}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+              active
+                ? 'bg-gold text-obsidian border-gold shadow-gold-glow'
+                : 'bg-obsidian text-zinc-300 border-white/10 hover:border-gold/40'
+            }"
+          >${g}</button>
+        `;
+      }).join('');
+
+      const eraContainer = document.getElementById('era-filter-pills');
+      eraContainer.innerHTML = ERA_OPTIONS.map(era => {
+        const active = state.directoryFilters.era === era;
+        return `
+          <button
+            onclick="setDirectoryFilter('era', '${era}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+              active
+                ? 'bg-royal text-white border-royal-light shadow-purple-glow'
+                : 'bg-obsidian text-zinc-300 border-white/10 hover:border-royal-light/40'
+            }"
+          >${era}</button>
+        `;
+      }).join('');
+    }
+
+    function setDirectoryFilter(key, value) {
+      state.directoryFilters[key] = value;
+      renderDirectoryFilterPills();
+      applyDirectoryFilters();
+    }
+
+    function filterDirectoryPreset(key, value) {
+      switchTab('directory');
+      state.directoryFilters = {
+        search: '',
+        region: 'All',
+        genre: key === 'genre' ? value : 'All',
+        era: key === 'era' ? value : 'All',
+        sort: 'popularity'
+      };
+      document.getElementById('directory-search-input').value = '';
+      document.getElementById('filter-region').value = 'All';
+      document.getElementById('filter-sort').value = 'popularity';
+      renderDirectoryFilterPills();
+      applyDirectoryFilters();
+    }
+
+    function resetDirectoryFilters() {
+      state.directoryFilters = {
+        search: '',
+        region: 'All',
+        genre: 'All',
+        era: 'All',
+        sort: 'popularity'
+      };
+      document.getElementById('directory-search-input').value = '';
+      document.getElementById('filter-region').value = 'All';
+      document.getElementById('filter-sort').value = 'popularity';
+      renderDirectoryFilterPills();
+      applyDirectoryFilters();
+    }
+
+    function applyDirectoryFilters() {
+      const searchVal = document.getElementById('directory-search-input').value.trim().toLowerCase();
+      const regionVal = document.getElementById('filter-region').value;
+      const sortVal = document.getElementById('filter-sort').value;
+
+      state.directoryFilters.search = searchVal;
+      state.directoryFilters.region = regionVal;
+      state.directoryFilters.sort = sortVal;
+
+      let filtered = ARTISTS_DATA.filter(artist => {
+        const matchesRegion = regionVal === 'All' || artist.region === regionVal;
+        const matchesGenre = state.directoryFilters.genre === 'All' || artist.genre === state.directoryFilters.genre;
+        const matchesEra = state.directoryFilters.era === 'All' || artist.era === state.directoryFilters.era;
+        const matchesSearch =
+          !searchVal ||
+          artist.name.toLowerCase().includes(searchVal) ||
+          artist.arabicName.includes(searchVal) ||
+          artist.country.toLowerCase().includes(searchVal) ||
+          artist.songs.some(s => s.title.toLowerCase().includes(searchVal));
+
+        return matchesRegion && matchesGenre && matchesEra && matchesSearch;
+      });
+
+      // Sort results
+      if (sortVal === 'popularity') {
+        filtered.sort((a, b) => b.popularityScore - a.popularityScore);
+      } else if (sortVal === 'name') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (sortVal === 'era') {
+        const eraOrder = { '2026 New Wave': 1, 'Modern Titans': 2, '90s–2000s Icons': 3, 'Golden Age Legends': 4 };
+        filtered.sort((a, b) => (eraOrder[a.era] || 9) - (eraOrder[b.era] || 9));
+      }
+
+      document.getElementById('directory-result-count').textContent = `Showing ${filtered.length} Artist${filtered.length === 1 ? '' : 's'}`;
+
+      const grid = document.getElementById('directory-artists-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center bg-charcoal/50 rounded-3xl border border-white/10">
+            <i class="fa-solid fa-music text-3xl text-gold/50 mb-3"></i>
+            <h3 class="font-serif text-xl font-bold text-white">No matching voices found</h3>
+            <p class="text-sm text-zinc-400 mt-1">Try adjusting your region, genre, or era filters.</p>
+            <button onclick="resetDirectoryFilters()" class="mt-4 px-5 py-2 rounded-full bg-gold text-obsidian text-xs font-bold">Reset All Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(artist => {
+        const isFav = state.savedArtistIds.includes(artist.id);
+        return `
+          <article class="luxury-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="relative aspect-[4/4] overflow-hidden cursor-pointer" onclick="openArtistModal('${artist.id}')">
+                <img
+                  src="${artist.image}"
+                  alt="${artist.name}"
+                  onerror="handleImageError(this, '${artist.name.replace(/'/g, "\\'")}', '${artist.arabicName}')"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-black/30"></div>
+
+                <!-- Top Badges -->
+                <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-zinc-200">
+                    ${artist.country}
+                  </span>
+                  <button
+                    onclick="event.stopPropagation(); toggleFavoriteArtist('${artist.id}')"
+                    class="w-8 h-8 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/10 flex items-center justify-center hover:border-gold transition-colors"
+                    title="Save Voice"
+                  >
+                    <i class="${isFav ? 'fa-solid text-gold' : 'fa-regular text-zinc-300'} fa-heart text-xs"></i>
+                  </button>
+                </div>
+
+                ${artist.isNew2026 ? `
+                  <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-royal text-white text-[10px] font-bold uppercase tracking-wider shadow-purple-glow">
+                    NEW 2026
+                  </span>
+                ` : `
+                  <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-obsidian/80 border border-gold/30 text-gold-light text-[10px] font-semibold">
+                    ${artist.era}
+                  </span>
+                `}
+              </div>
+
+              <div class="p-5">
+                <div class="flex items-baseline justify-between gap-2 cursor-pointer" onclick="openArtistModal('${artist.id}')">
+                  <h3 class="font-serif text-xl font-bold text-white group-hover:text-gold-light truncate">${artist.name}</h3>
+                  <span class="font-arabic text-lg text-gold shrink-0">${artist.arabicName}</span>
+                </div>
+                <p class="text-xs text-royal-light font-semibold mt-1">${artist.genre} • ${artist.monthlyListeners} listeners</p>
+                <p class="text-xs text-zinc-400 mt-2 line-clamp-2">${artist.quote}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+              <button
+                onclick="playArtistFirstTrack('${artist.id}')"
+                class="flex-1 py-2 px-3 rounded-xl bg-white/[0.07] hover:bg-gold hover:text-obsidian text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5"
+              >
+                <i class="fa-solid fa-play text-[10px]"></i>
+                <span>Preview Hit</span>
+              </button>
+              <button
+                onclick="openArtistModal('${artist.id}')"
+                class="py-2 px-3.5 rounded-xl border border-gold/35 hover:border-gold text-xs font-semibold text-gold-light hover:bg-gold/10 transition-all"
+              >
+                Explore Profile
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. GENRES & CURATED COLLECTIONS RENDERING
+    // =========================================================================
+    function renderGenresCollections() {
+      const container = document.getElementById('genres-collections-grid');
+      container.innerHTML = COLLECTIONS_DATA.map(col => {
+        const colArtists = col.artistIds
+          .map(id => ARTISTS_DATA.find(a => a.id === id))
+          .filter(Boolean);
+
+        return `
+          <div class="luxury-card rounded-3xl p-6 sm:p-8 bg-gradient-to-br ${col.accent} flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-obsidian/70 border border-gold/30 text-[11px] font-bold uppercase tracking-wider text-gold-light">${col.badge}</span>
+                <span class="font-arabic text-lg text-gold">${col.arabic}</span>
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">${col.title}</h2>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${col.description}</p>
+            </div>
+
+            <!-- Overlapping Artist Portraits Row -->
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex -space-x-3">
+                  ${colArtists.map(a => `
+                    <img
+                      src="${a.image}"
+                      alt="${a.name}"
+                      title="${a.name}"
+                      onerror="handleImageError(this, '${a.name.replace(/'/g, "\\'")}', '${a.arabicName}')"
+                      onclick="openArtistModal('${a.id}')"
+                      class="w-11 h-11 rounded-full object-cover border-2 border-obsidian cursor-pointer hover:scale-110 hover:z-10 transition-transform"
+                    />
+                  `).join('')}
+                </div>
+                <span class="text-xs text-zinc-400">${colArtists.length} Featured Icons</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button onclick="launchCollectionQueue('${col.id}')" class="px-5 py-2.5 rounded-full bg-gold text-obsidian font-bold text-xs shadow-gold-glow hover:brightness-110 transition-all">
+                  <i class="fa-solid fa-play mr-1.5"></i>Play Collection Queue
+                </button>
+                <button onclick="filterDirectoryPreset('genre', '${col.genreFilter}')" class="px-4 py-2.5 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-xs font-semibold text-white transition-all">
+                  Browse Artists
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function launchCollectionQueue(collectionId) {
+      const col = COLLECTIONS_DATA.find(c => c.id === collectionId);
+      if (!col) return;
+
+      const queueTracks = [];
+      col.artistIds.forEach(id => {
+        const artist = ARTISTS_DATA.find(a => a.id === id);
+        if (artist) {
+          artist.songs.forEach(song => {
+            queueTracks.push({
+              artistId: artist.id,
+              artistName: artist.name,
+              arabicName: artist.arabicName,
+              cover: artist.image,
+              title: song.title,
+              year: song.year,
+              maqam: song.maqam || 'kurd'
+            });
+          });
+        }
+      });
+
+      if (queueTracks.length > 0) {
+        state.player.queue = queueTracks;
+        state.player.currentIndex = 0;
+        state.player.progress = 0;
+        updatePlayerUI();
+        playAudio();
+        showToast(`Playing Curated Queue: ${col.title}`);
+      }
+    }
+
+    // =========================================================================
+    // 10. ARTIST FULL PROFILE MODAL (Spotify + Magazine Dossier)
+    // =========================================================================
+    function openArtistModal(artistId) {
+      const artist = ARTISTS_DATA.find(a => a.id === artistId);
+      if (!artist) return;
+
+      const isFav = state.savedArtistIds.includes(artist.id);
+      const currentPlayingTrack = state.player.queue[state.player.currentIndex];
+
+      const modalContent = document.getElementById('artist-modal-content');
+      modalContent.innerHTML = `
+        <!-- Close Modal Button -->
+        <button onclick="closeArtistModal()" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/15 hover:border-gold text-white flex items-center justify-center transition-all" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Modal Hero Header -->
+        <div class="relative grid grid-cols-1 md:grid-cols-12 bg-gradient-to-b from-royal-dark/30 via-charcoal to-charcoal border-b border-white/10">
+          <div class="md:col-span-5 relative aspect-[4/4] md:aspect-auto overflow-hidden">
+            <img
+              src="${artist.image}"
+              alt="${artist.name}"
+              onerror="handleImageError(this, '${artist.name.replace(/'/g, "\\'")}', '${artist.arabicName}')"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-transparent via-transparent to-charcoal"></div>
+          </div>
+
+          <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-[11px] font-bold uppercase tracking-wider text-gold-light">${artist.honorific}</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 text-[11px] text-zinc-300">${artist.country}</span>
+              </div>
+
+              <div class="mt-3">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">${artist.name}</h2>
+                <p class="font-arabic text-2xl sm:text-3xl text-gold mt-1">${artist.arabicName}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 text-xs text-zinc-400 mt-3">
+                <span><i class="fa-solid fa-headphones text-gold mr-1.5"></i>${artist.monthlyListeners} Monthly Listeners</span>
+                <span><i class="fa-solid fa-calendar text-royal-light mr-1.5"></i>Active: ${artist.activeYears}</span>
+                <span><i class="fa-solid fa-music text-gold mr-1.5"></i>${artist.genre}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="playArtistFirstTrack('${artist.id}')" class="px-6 py-3 rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-dark text-obsidian font-bold text-xs sm:text-sm shadow-gold-glow hover:brightness-110 transition-all">
+                <i class="fa-solid fa-play mr-2"></i>Play Artist Radio
+              </button>
+              <button onclick="toggleFavoriteArtist('${artist.id}', true)" class="px-5 py-3 rounded-full bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-xs sm:text-sm font-semibold text-white transition-all">
+                <i class="${isFav ? 'fa-solid text-gold' : 'fa-regular'} fa-heart mr-2"></i>${isFav ? 'Saved in Voices' : 'Save Voice'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Body: Top Songs + Editorial Biography + Milestones -->
+        <div class="p-6 sm:p-8 space-y-8">
+          
+          <!-- Interactive Top Songs List (Spotify Style) -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Signature Tracks & Discography</h3>
+              <span class="text-xs text-zinc-400">Click any track to play Maqam audio</span>
+            </div>
+
+            <div class="space-y-2">
+              ${artist.songs.map((song, idx) => {
+                const isThisPlaying =
+                  state.player.isPlaying &&
+                  currentPlayingTrack &&
+                  currentPlayingTrack.artistId === artist.id &&
+                  currentPlayingTrack.title === song.title;
+
+                return `
+                  <div
+                    onclick="playSpecificSong('${artist.id}', ${idx})"
+                    class="flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer transition-all ${
+                      isThisPlaying
+                        ? 'bg-gold/15 border-gold/50'
+                        : 'bg-obsidian/70 border-white/[0.06] hover:border-gold/30 hover:bg-white/[0.04]'
+                    }"
+                  >
+                    <div class="flex items-center gap-3.5 min-w-0">
+                      <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                        isThisPlaying ? 'bg-gold text-obsidian' : 'bg-white/5 text-zinc-300'
+                      }">
+                        ${isThisPlaying ? '<i class="fa-solid fa-volume-high text-xs"></i>' : `<span class="text-xs font-bold">${idx + 1}</span>`}
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-sm font-semibold ${isThisPlaying ? 'text-gold-light' : 'text-white'} truncate">${song.title}</p>
+                        <p class="text-[11px] text-zinc-400">Released ${song.year} • Maqam ${song.maqam.charAt(0).toUpperCase() + song.maqam.slice(1)}</p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 shrink-0">
+                      <span class="hidden sm:inline text-xs text-zinc-400 font-mono">${song.streams} streams</span>
+                      <span class="text-xs text-zinc-400 font-mono">${song.duration}</span>
+                      <span class="w-8 h-8 rounded-full bg-gold/15 text-gold flex items-center justify-center">
+                        <i class="fa-solid fa-play text-[10px]"></i>
+                      </span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Editorial Biography & Cultural Quote -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-white/10">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Editorial Biography</span>
+              <blockquote class="font-serif italic text-lg text-gold-light border-l-2 border-gold pl-4 py-1">
+                "${artist.quote}"
+              </blockquote>
+              ${artist.bio.map(p => `<p class="text-sm text-zinc-300 leading-relaxed">${p}</p>`).join('')}
+            </div>
+
+            <div class="lg:col-span-5 space-y-5 bg-obsidian/70 rounded-2xl p-5 border border-white/[0.07]">
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-royal-light mb-2.5">Career Milestones</h4>
+                <ul class="space-y-2">
+                  ${artist.milestones.map(m => `
+                    <li class="text-xs text-zinc-300 flex items-start gap-2">
+                      <i class="fa-solid fa-star text-gold text-[10px] mt-1"></i>
+                      <span>${m}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <div class="pt-3 border-t border-white/10">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-gold mb-2.5">Iconic Albums</h4>
+                <div class="flex flex-wrap gap-2">
+                  ${artist.albums.map(alb => `
+                    <span class="px-3 py-1.5 rounded-xl bg-charcoal border border-white/10 text-xs text-zinc-200">
+                      ${alb.title} <span class="text-zinc-500">(${alb.year})</span>
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      `;
+
+      document.getElementById('artist-profile-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArtistModal() {
+      document.getElementById('artist-profile-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal when clicking backdrop
+    document.getElementById('artist-profile-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'artist-profile-modal') {
+        closeArtistModal();
+      }
+    });
+
+    // =========================================================================
+    // 11. SAVED VOICES (FAVORITES DRAWER & PERSISTENCE)
+    // =========================================================================
+    function toggleFavoriteArtist(artistId, refreshModal = false) {
+      const artist = ARTISTS_DATA.find(a => a.id === artistId);
+      if (!artist) return;
+
+      const idx = state.savedArtistIds.indexOf(artistId);
+      if (idx === -1) {
+        state.savedArtistIds.push(artistId);
+        showToast(`Saved ${artist.name} (${artist.arabicName}) to Saved Voices`);
+      } else {
+        state.savedArtistIds.splice(idx, 1);
+        showToast(`Removed ${artist.name} from Saved Voices`);
+      }
+
+      localStorage.setItem('arabian_voices_saved', JSON.stringify(state.savedArtistIds));
+      updateSavedBadge();
+      renderFeaturedArtists();
+      renderPopularArtists();
+      renderRecentArtists();
+      if (state.activeTab === 'directory') applyDirectoryFilters();
+      updatePlayerUI();
+      renderSavedDrawerList();
+
+      if (refreshModal) {
+        openArtistModal(artistId);
+      }
+    }
+
+    function toggleFavoriteCurrentArtist() {
+      const track = state.player.queue[state.player.currentIndex];
+      if (track) toggleFavoriteArtist(track.artistId);
+    }
+
+    function updateSavedBadge() {
+      document.getElementById('saved-count-badge').textContent = state.savedArtistIds.length;
+    }
+
+    function toggleSavedDrawer(open) {
+      const drawer = document.getElementById('saved-drawer-overlay');
+      if (open) {
+        renderSavedDrawerList();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('saved-drawer-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'saved-drawer-overlay') toggleSavedDrawer(false);
+    });
+
+    function renderSavedDrawerList() {
+      const container = document.getElementById('saved-drawer-list');
+      if (state.savedArtistIds.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-zinc-400">
+            <i class="fa-regular fa-heart text-3xl text-gold/40 mb-3"></i>
+            <p class="text-sm">Your Saved Voices collection is empty.</p>
+            <p class="text-xs text-zinc-500 mt-1">Tap the heart icon on any artist to bookmark them.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.savedArtistIds.map(id => {
+        const artist = ARTISTS_DATA.find(a => a.id === id);
+        if (!artist) return '';
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-obsidian/80 border border-white/10 hover:border-gold/40 transition-all">
+            <div onclick="toggleSavedDrawer(false); openArtistModal('${artist.id}')" class="flex items-center gap-3 min-w-0 cursor-pointer">
+              <img
+                src="${artist.image}"
+                alt="${artist.name}"
+                onerror="handleImageError(this, '${artist.name.replace(/'/g, "\\'")}', '${artist.arabicName}')"
+                class="w-12 h-12 rounded-xl object-cover shrink-0"
+              />
+              <div class="min-w-0">
+                <p class="font-serif font-bold text-sm text-white truncate">${artist.name}</p>
+                <p class="font-arabic text-xs text-gold">${artist.arabicName}</p>
+                <p class="text-[11px] text-zinc-400">${artist.country}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="playArtistFirstTrack('${artist.id}')" class="w-8 h-8 rounded-full bg-gold/15 text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition-all" title="Play">
+                <i class="fa-solid fa-play text-xs"></i>
+              </button>
+              <button onclick="toggleFavoriteArtist('${artist.id}')" class="w-8 h-8 rounded-full bg-white/5 text-zinc-400 hover:text-red-400 flex items-center justify-center transition-all" title="Remove">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function playAllSavedArtists() {
+      const tracks = state.savedArtistIds
+        .map(id => ARTISTS_DATA.find(a => a.id === id))
+        .filter(Boolean)
+        .map(a => ({
+          artistId: a.id,
+          artistName: a.name,
+          arabicName: a.arabicName,
+          cover: a.image,
+          title: a.songs[0].title,
+          year: a.songs[0].year,
+          maqam: a.songs[0].maqam || 'kurd'
+        }));
+
+      if (tracks.length === 0) {
+        showToast('Save at least one artist first to play your collection.');
+        return;
+      }
+
+      state.player.queue = tracks;
+      state.player.currentIndex = 0;
+      state.player.progress = 0;
+      toggleSavedDrawer(false);
+      updatePlayerUI();
+      playAudio();
+      showToast('Playing your Saved Voices anthology');
+    }
+
+    // =========================================================================
+    // 12. INSTANT LIVE GLOBAL SEARCH BAR
+    // =========================================================================
+    const globalSearchInput = document.getElementById('global-search-input');
+    const liveSearchDropdown = document.getElementById('live-search-dropdown');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+
+    globalSearchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        liveSearchDropdown.classList.add('hidden');
+        clearSearchBtn.classList.add('hidden');
+        return;
+      }
+
+      clearSearchBtn.classList.remove('hidden');
+
+      const matchedArtists = ARTISTS_DATA.filter(
+        a =>
+          a.name.toLowerCase().includes(q) ||
+          a.arabicName.includes(q) ||
+          a.country.toLowerCase().includes(q) ||
+          a.genre.toLowerCase().includes(q)
+      ).slice(0, 4);
+
+      const matchedSongs = [];
+      ARTISTS_DATA.forEach(a => {
+        a.songs.forEach((s, idx) => {
+          if (s.title.toLowerCase().includes(q) || s.maqam.toLowerCase().includes(q)) {
+            matchedSongs.push({ artist: a, song: s, songIdx: idx });
+          }
+        });
+      });
+
+      if (matchedArtists.length === 0 && matchedSongs.length === 0) {
+        liveSearchDropdown.innerHTML = `
+          <div class="p-4 text-center text-xs text-zinc-400">No artists or tracks matching "${e.target.value}"</div>
+        `;
+      } else {
+        liveSearchDropdown.innerHTML = `
+          ${matchedArtists.length > 0 ? `
+            <div class="px-3.5 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-gold">Artists</div>
+            ${matchedArtists.map(a => `
+              <div onclick="openArtistModal('${a.id}'); closeLiveSearch()" class="px-3.5 py-2.5 hover:bg-white/5 flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img src="${a.image}" onerror="handleImageError(this, '${a.name.replace(/'/g, "\\'")}', '${a.arabicName}')" class="w-8 h-8 rounded-full object-cover" />
+                  <div class="truncate">
+                    <p class="text-xs font-bold text-white truncate">${a.name} <span class="font-arabic text-gold ml-1">${a.arabicName}</span></p>
+                    <p class="text-[10px] text-zinc-400">${a.country} • ${a.genre}</p>
+                  </div>
+                </div>
+                <span class="text-[10px] text-gold-light">Profile →</span>
+              </div>
+            `).join('')}
+          ` : ''}
+          ${matchedSongs.length > 0 ? `
+            <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-royal-light border-t border-white/10">Tracks</div>
+            ${matchedSongs.slice(0, 4).map(item => `
+              <div onclick="playSpecificSong('${item.artist.id}', ${item.songIdx}); closeLiveSearch()" class="px-3.5 py-2.5 hover:bg-white/5 flex items-center justify-between cursor-pointer">
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-white truncate">${item.song.title}</p>
+                  <p class="text-[10px] text-zinc-400">${item.artist.name} • ${item.song.year}</p>
+                </div>
+                <i class="fa-solid fa-play text-gold text-xs"></i>
+              </div>
+            `).join('')}
+          ` : ''}
+        `;
+      }
+
+      liveSearchDropdown.classList.remove('hidden');
+    });
+
+    function clearGlobalSearch() {
+      globalSearchInput.value = '';
+      closeLiveSearch();
+    }
+
+    function closeLiveSearch() {
+      liveSearchDropdown.classList.add('hidden');
+      if (!globalSearchInput.value) clearSearchBtn.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#global-search-input') && !e.target.closest('#live-search-dropdown')) {
+        liveSearchDropdown.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('directory-search-input').addEventListener('input', applyDirectoryFilters);
+
+    // =========================================================================
+    // 13. NAVIGATION TAB SWITCHER & TOAST FEEDBACK
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+
+      // Hide all views
+      document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+      const activeView = document.getElementById(`view-${tabName}`);
+      if (activeView) activeView.classList.remove('hidden');
+
+      // Update navbar pills across desktop and mobile
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-tab') === tabName;
+        if (isMatch) {
+          btn.classList.remove('bg-charcoal', 'text-zinc-300', 'hover:text-white', 'border', 'border-white/5');
+          btn.classList.add('bg-gold', 'text-obsidian', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-gold', 'text-obsidian');
+          btn.classList.add('text-zinc-300');
+        }
+      });
+
+      if (tabName === 'directory') {
+        renderDirectoryFilterPills();
+        applyDirectoryFilters();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className =
+        'px-4 py-2.5 rounded-full bg-charcoal/95 backdrop-blur-xl border border-gold/40 text-xs font-semibold text-gold-light shadow-gold-glow flex items-center gap-2 animate-modal';
+      toast.innerHTML = `<i class="fa-solid fa-sparkles text-gold"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 14. INITIALIZE APPLICATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      buildDefaultQueue();
+      selectHeroArtist('umm-kulthum');
+      renderFeaturedArtists();
+      renderTrendingRow();
+      renderPopularArtists();
+      renderRecentArtists();
+      renderDirectoryFilterPills();
+      applyDirectoryFilters();
+      renderGenresCollections();
+      updateSavedBadge();
+      updatePlayerUI();
+    });
+  </script>
+</body>
+</html>

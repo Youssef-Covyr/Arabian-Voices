@@ -166,7 +166,7 @@
     }
   </style>
 </head>
-<body class="bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-gold-light pb-28">
+<body class="bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-gold-light pb-36">
 
   <!-- Ambient Royal Purple & Champagne Gold Radial Glows -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
@@ -713,12 +713,14 @@
           <span>Oud Maqam Synth</span>
         </span>
         <div class="flex items-center gap-2 w-28">
-          <i id="volume-icon" class="fa-solid fa-volume-high text-zinc-400 text-xs"></i>
+          <button onclick="toggleMute()" class="text-zinc-400 hover:text-gold transition-colors" title="Mute / Unmute" aria-label="Toggle mute">
+            <i id="volume-icon" class="fa-solid fa-volume-high text-xs"></i>
+          </button>
           <input id="player-volume" type="range" min="0" max="100" value="75" oninput="setPlayerVolume(this.value)" class="gold-slider w-full" />
         </div>
       </div>
     </div>
-    <p class="text-center text-xs text-zinc-400 mt-6">
+    <p class="text-center text-xs text-zinc-400 mt-2">
       Customized by <span class="text-amber-400 font-semibold">Youssef</span> • 2026 Mahraganat &amp; Tarab Edition
     </p>
   </footer>
@@ -1562,6 +1564,15 @@
     };
 
     // Build initial playback queue from signature tracks
+    function parseDurationToSeconds(durStr) {
+      if (!durStr || typeof durStr !== 'string') return 45;
+      const parts = durStr.split(':').map(Number);
+      if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+        return parts[0] * 60 + parts[1];
+      }
+      return 45;
+    }
+
     function buildDefaultQueue() {
       state.player.queue = ARTISTS_DATA.map(artist => ({
         artistId: artist.id,
@@ -1570,8 +1581,13 @@
         cover: artist.image,
         title: artist.songs[0].title,
         year: artist.songs[0].year,
-        maqam: artist.songs[0].maqam || 'kurd'
+        duration: artist.songs[0].duration,
+        maqam: artist.songs[0].maqam || 'kurd',
+        youtubeUrl: artist.songs[0].youtubeUrl || null
       }));
+      if (state.player.queue[0]) {
+        state.player.durationSec = parseDurationToSeconds(state.player.queue[0].duration);
+      }
     }
 
     // =========================================================================
@@ -1609,7 +1625,7 @@
       if (document.getElementById('yt-hidden-container')) return;
       const div = document.createElement('div');
       div.id = 'yt-hidden-container';
-      div.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;bottom:0;left:0;z-index:-1;';
+      div.style.cssText = 'position:fixed;width:200px;height:200px;opacity:0.005;pointer-events:none;bottom:0;right:0;z-index:-1;';
       div.innerHTML = '<div id="yt-audio-iframe"></div>';
       document.body.appendChild(div);
 
@@ -1619,17 +1635,21 @@
     }
 
     window.onYouTubeIframeAPIReady = function () {
+      const playerVars = {
+        autoplay: 0,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        playsinline: 1
+      };
+      if (window.location.origin && window.location.origin !== 'null') {
+        playerVars.origin = window.location.origin;
+      }
+
       ytPlayer = new YT.Player('yt-audio-iframe', {
-        height: '1',
-        width: '1',
-        playerVars: {
-          autoplay: 0,
-          controls: 0,
-          disablekb: 1,
-          fs: 0,
-          playsinline: 1,
-          origin: window.location.origin
-        },
+        height: '200',
+        width: '200',
+        playerVars,
         events: {
           onReady: (event) => {
             ytPlayerReady = true;
@@ -1648,10 +1668,29 @@
               if (dur && dur > 0) state.player.durationSec = dur;
               state.player.isPlaying = true;
               updatePlayerUI();
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              const curTrack = state.player.queue[state.player.currentIndex];
+              const curYtId = getTrackYoutubeId(curTrack);
+              const playingId = ytPlayer.getVideoData ? ytPlayer.getVideoData().video_id : null;
+              if (curYtId && activeYoutubeId === curYtId && playingId === activeYoutubeId && state.player.isPlaying) {
+                state.player.isPlaying = false;
+                clearInterval(state.player.timerInterval);
+                updatePlayerUI();
+              }
             }
           },
           onError: () => {
-            showToast('تعذر تشغيل هذا الفيديو من يوتيوب، جرب رابطًا آخر');
+            activeYoutubeId = null;
+            pendingYoutubeId = null;
+            state.player.isPlaying = false;
+            clearInterval(state.player.timerInterval);
+            updatePlayerUI();
+            const isFile = window.location.protocol === 'file:';
+            showToast(
+              isFile
+                ? 'Open with Live Server or GitHub Pages (YouTube blocks file://).'
+                : 'This YouTube video cannot be embedded — try another link.'
+            );
           }
         }
       });
@@ -1661,6 +1700,7 @@
 
     function stopYoutubeAudio() {
       pendingYoutubeId = null;
+      activeYoutubeId = null;
       if (ytPlayerReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
         try {
           ytPlayer.pauseVideo();
@@ -1768,6 +1808,7 @@
       }
 
       state.player.progress = 0;
+      state.player.durationSec = parseDurationToSeconds(trackObj.duration);
       noteIndex = 0;
       activeYoutubeId = null;
       updatePlayerUI();
@@ -1845,6 +1886,8 @@
       if (state.player.queue.length === 0) return;
       state.player.currentIndex = (state.player.currentIndex + 1) % state.player.queue.length;
       state.player.progress = 0;
+      const targetTrack = state.player.queue[state.player.currentIndex];
+      state.player.durationSec = parseDurationToSeconds(targetTrack?.duration);
       noteIndex = 0;
       activeYoutubeId = null;
       updatePlayerUI();
@@ -1858,6 +1901,8 @@
       state.player.currentIndex =
         (state.player.currentIndex - 1 + state.player.queue.length) % state.player.queue.length;
       state.player.progress = 0;
+      const targetTrack = state.player.queue[state.player.currentIndex];
+      state.player.durationSec = parseDurationToSeconds(targetTrack?.duration);
       noteIndex = 0;
       activeYoutubeId = null;
       updatePlayerUI();
@@ -1870,7 +1915,7 @@
       state.player.progress = Number(val);
       const currentTrack = state.player.queue[state.player.currentIndex];
       const ytId = getTrackYoutubeId(currentTrack);
-      if (ytId && ytPlayerReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+      if (ytId && activeYoutubeId === ytId && ytPlayerReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
         const dur = ytPlayer.getDuration() || state.player.durationSec;
         ytPlayer.seekTo((state.player.progress / 100) * dur, true);
       }
@@ -1892,6 +1937,18 @@
         icon.className = 'fa-solid fa-volume-low text-zinc-400 text-xs';
       } else {
         icon.className = 'fa-solid fa-volume-high text-zinc-400 text-xs';
+      }
+    }
+    let lastVolume = 75;
+    function toggleMute() {
+      const slider = document.getElementById('player-volume');
+      if (state.player.volume > 0) {
+        lastVolume = Math.round(state.player.volume * 100) || 75;
+        slider.value = 0;
+        setPlayerVolume(0);
+      } else {
+        slider.value = lastVolume;
+        setPlayerVolume(lastVolume);
       }
     }
 
@@ -1960,10 +2017,15 @@
         cover: artist.image,
         title: song.title,
         year: song.year,
+        duration: song.duration,
         maqam: song.maqam || 'kurd',
         youtubeUrl: song.youtubeUrl || null
       }, true);
       showToast(`Now Playing: ${song.title} — ${artist.name}`);
+      const modal = document.getElementById('artist-profile-modal');
+      if (!modal.classList.contains('hidden')) {
+        openArtistModal(artistId);
+      }
     }
 
     function playSpecificSong(artistId, songIndex) {
@@ -1977,6 +2039,7 @@
         cover: artist.image,
         title: song.title,
         year: song.year,
+        duration: song.duration,
         maqam: song.maqam || 'kurd',
         youtubeUrl: song.youtubeUrl || null
       }, true);
@@ -2501,7 +2564,9 @@
               cover: artist.image,
               title: song.title,
               year: song.year,
-              maqam: song.maqam || 'kurd'
+              duration: song.duration,
+              maqam: song.maqam || 'kurd',
+              youtubeUrl: song.youtubeUrl || null
             });
           });
         }
@@ -2511,6 +2576,9 @@
         state.player.queue = queueTracks;
         state.player.currentIndex = 0;
         state.player.progress = 0;
+        noteIndex = 0;
+        activeYoutubeId = null;
+        state.player.durationSec = parseDurationToSeconds(queueTracks[0].duration);
         updatePlayerUI();
         playAudio();
         showToast(`Playing Curated Queue: ${col.title}`);
@@ -2675,6 +2743,13 @@
       document.getElementById('artist-profile-modal').classList.add('hidden');
       document.body.style.overflow = '';
     }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeArtistModal();
+        toggleSavedDrawer(false);
+        closeLiveSearch();
+      }
+    });
 
     // Close modal when clicking backdrop
     document.getElementById('artist-profile-modal').addEventListener('click', (e) => {
@@ -2792,7 +2867,9 @@
           cover: a.image,
           title: a.songs[0].title,
           year: a.songs[0].year,
-          maqam: a.songs[0].maqam || 'kurd'
+          duration: a.songs[0].duration,
+          maqam: a.songs[0].maqam || 'kurd',
+          youtubeUrl: a.songs[0].youtubeUrl || null
         }));
 
       if (tracks.length === 0) {
@@ -2803,6 +2880,9 @@
       state.player.queue = tracks;
       state.player.currentIndex = 0;
       state.player.progress = 0;
+      noteIndex = 0;
+      activeYoutubeId = null;
+      state.player.durationSec = parseDurationToSeconds(tracks[0].duration);
       toggleSavedDrawer(false);
       updatePlayerUI();
       playAudio();
@@ -2914,12 +2994,15 @@
       // Update navbar pills across desktop and mobile
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
         const isMatch = btn.getAttribute('data-tab') === tabName;
-        if (isMatch) {
-          btn.classList.remove('bg-charcoal', 'text-zinc-300', 'hover:text-white', 'border', 'border-white/5');
-          btn.classList.add('bg-gold', 'text-obsidian', 'font-semibold');
+        const isMobile = !btn.closest('nav');
+        if (isMobile) {
+          btn.className = isMatch
+            ? 'nav-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-gold text-obsidian'
+            : 'nav-tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-charcoal text-zinc-300 border border-white/5';
         } else {
-          btn.classList.remove('bg-gold', 'text-obsidian');
-          btn.classList.add('text-zinc-300');
+          btn.className = isMatch
+            ? 'nav-tab-btn px-4 py-1.5 rounded-full text-sm font-medium transition-all bg-gold text-obsidian shadow-sm'
+            : 'nav-tab-btn px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white transition-all';
         }
       });
 
